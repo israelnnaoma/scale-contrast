@@ -3,7 +3,7 @@ const nextConfig = {
   // Static export: GitHub Pages serves the generated files from /docs.
   output: "export",
   distDir: "docs",
-  basePath: process.env.BASE_PATH ?? "/scale-contrast",
+  basePath: process.env.BASE_PATH ?? "/ui-farm",
   turbopack: {
     root: __dirname,
   },

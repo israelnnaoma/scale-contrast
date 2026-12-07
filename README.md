@@ -2,7 +2,7 @@
 
 A small web app for interface designers: find the WCAG criteria a page fails, fix color contrast, build a shade ramp from one color, set a type scale, and see it on a 1440px page.
 
-**Live:** [israelnnaoma.github.io/scale-contrast](https://israelnnaoma.github.io/scale-contrast/)
+**Live:** [israelnnaoma.github.io/ui-farm](https://israelnnaoma.github.io/ui-farm/)
 
 ## What it does
 
@@ -45,7 +45,7 @@ Same stack as my portfolio: Next.js 16 (App Router), React 19, strict TypeScript
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000/scale-contrast
+npm run dev        # http://localhost:3000/ui-farm
 npm run typecheck
 npm run lint
 npm run build      # exports to docs/ and adds docs/.nojekyll

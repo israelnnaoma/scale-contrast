@@ -1,7 +1,7 @@
 import Logo from "@/components/Logo";
 import AsciiField from "@/components/AsciiField";
 
-const REPO_URL = "https://github.com/israelnnaoma/scale-contrast";
+const REPO_URL = "https://github.com/israelnnaoma/ui-farm";
 
 const linkButton = { display: "inline-grid", placeItems: "center", textDecoration: "none" } as const;
 
