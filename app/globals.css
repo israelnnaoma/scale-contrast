@@ -279,3 +279,8 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 .css-drop-body{display:grid;gap:12px;margin-top:12px}
 .css-drop-body .btn{justify-self:end}
 @media (prefers-reduced-motion:reduce){.css-drop .chev{transition:none}}
+/* Phones: one inner padding for every section frame */
+@media (max-width:600px){
+  .strip-in,.card,.cap article{padding:20px}
+  .cta-in{padding:40px 20px}
+}
