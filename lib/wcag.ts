@@ -44,6 +44,7 @@ export const AXE_RULES: Record<string, string[]> = {
   "input-button-name": ["4.1.2"],
   "input-image-alt": ["1.1.1", "4.1.2"],
   label: ["4.1.2"],
+  "label-content-name-mismatch": ["2.5.3"], // experimental in axe-core, but Lighthouse runs it
   "label-title-only": [],
   "landmark-one-main": [],
   "link-in-text-block": ["1.4.1"],
@@ -84,6 +85,7 @@ export const SUCCESS_CRITERIA: Record<string, { name: string; level: "A" | "AA" 
   "2.4.1": { name: "Bypass Blocks", level: "A" },
   "2.4.2": { name: "Page Titled", level: "A" },
   "2.4.4": { name: "Link Purpose (In Context)", level: "A" },
+  "2.5.3": { name: "Label in Name", level: "A" },
   "2.5.8": { name: "Target Size (Minimum)", level: "AA" },
   "3.1.1": { name: "Language of Page", level: "A" },
   "3.1.2": { name: "Language of Parts", level: "AA" },
