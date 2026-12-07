@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale and Contrast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drafting-table page. Two instrument cards on top, a full-width 1440px proof below. */
+:root{
+  --paper:#EEF0F3;--surface:#FFFFFF;--ink:#11151C;--muted:#566072;--line:#D3D8E0;
+  --accent:#D9391B;--on-accent:#FFFFFF;--good:#12714A;--bad:#B3261E;
+  --display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1217;--surface:#171B22;--ink:#ECEFF4;--muted:#A2ACBD;--line:#2A303B;
+    --accent:#FF7A5C;--on-accent:#11151C;--good:#52D39A;--bad:#FF8A80;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1217;--surface:#171B22;--ink:#ECEFF4;--muted:#A2ACBD;--line:#2A303B;
+  --accent:#FF7A5C;--on-accent:#11151C;--good:#52D39A;--bad:#FF8A80;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{padding:48px 0 32px;display:grid;gap:16px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1.title{font-family:var(--display);font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.95;letter-spacing:-.02em}
+h1.title .amp{color:var(--accent)}
+.lead{max-width:60ch;font-size:18px;color:var(--muted)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">Two small tools for interface work</p>
+    <h1 class="title">Scale <span class="amp">&amp;</span> Contrast</h1>
+    <p class="lead">Pick a base size and ratio, check a color pair against WCAG, then see both on a 1440px page. Copy the CSS when it looks right.</p>
+  </header>
+</div>
+
+<style>
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:900px){.tools{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0;display:grid;gap:20px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.05}
+.tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.field{display:grid;gap:6px;min-width:0}
+.field label,.label{font-size:13px;font-weight:600;letter-spacing:.01em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+select,.txt{width:100%;min-height:44px;padding:0 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.range-line{display:flex;align-items:center;gap:12px;min-height:44px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.out{font-family:var(--mono);font-size:14px;min-width:4.5ch;text-align:right;font-variant-numeric:tabular-nums}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+</style>
+<main class="wrap">
+<div class="tools">
+
+  <section class="card" aria-labelledby="scaleH">
+    <div class="card-head"><h2 id="scaleH">Type scale</h2><span class="tag" id="scaleTag"></span></div>
+    <div class="row2">
+      <div class="field">
+        <label for="base">Base size</label>
+        <div class="range-line"><input type="range" id="base" min="12" max="24" step="1" value="16"><output class="out" id="baseOut" for="base">16px</output></div>
+      </div>
+      <div class="field">
+        <label for="ratio">Ratio</label>
+        <select id="ratio">
+          <option value="1.067">Minor second 1.067</option>
+          <option value="1.125">Major second 1.125</option>
+          <option value="1.2">Minor third 1.2</option>
+          <option value="1.25" selected>Major third 1.25</option>
+          <option value="1.333">Perfect fourth 1.333</option>
+          <option value="1.414">Augmented fourth 1.414</option>
+          <option value="1.5">Perfect fifth 1.5</option>
+          <option value="1.618">Golden ratio 1.618</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="font">Typeface</label>
+      <select id="font">
+        <option value="body">Instrument Sans</option>
+        <option value="serif">Newsreader</option>
+        <option value="mono">DM Mono</option>
+      </select>
+    </div>
+    <div class="scale-list" id="scaleRows" role="list" aria-label="Type scale steps"></div>
+    <div class="field">
+      <div class="card-head"><span class="label">CSS variables</span><button class="btn small solid" id="copyCss" type="button">Copy CSS</button></div>
+      <pre class="code" id="cssOut" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="contrastH">
+    <div class="card-head"><h2 id="contrastH">Contrast</h2><span class="tag">WCAG 2.2 relative luminance</span></div>
+    <div class="pair">
+      <div class="field">
+        <label for="fgText">Text color</label>
+        <div class="colorline"><input type="color" id="fgPick" aria-label="Pick text color"><input class="txt mono" id="fgText" type="text" spellcheck="false" autocomplete="off" maxlength="7"></div>
+      </div>
+      <button class="btn swap" id="swap" type="button" aria-label="Swap text and background colors">Swap</button>
+      <div class="field">
+        <label for="bgText">Background</label>
+        <div class="colorline"><input type="color" id="bgPick" aria-label="Pick background color"><input class="txt mono" id="bgText" type="text" spellcheck="false" autocomplete="off" maxlength="7"></div>
+      </div>
+    </div>
+    <p class="hint" id="hexHint" hidden>Enter a hex color such as #1F2A44 or #FFF.</p>
+    <div class="result">
+      <div><p class="label">Contrast ratio</p><p class="ratio" id="ratio-out" aria-live="polite"></p></div>
+      <div class="sample" id="sample"><span class="s-lg">Large text, 24px bold</span><span class="s-sm">Normal text at 16px. The quick brown fox jumps over the lazy dog.</span></div>
+    </div>
+    <ul class="chips" id="chips" aria-label="WCAG results"></ul>
+    <div class="field">
+      <span class="label">Nearest passing text color</span>
+      <div id="suggest" class="suggest"></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<style>
+.mono{font-family:var(--mono)}
+.scale-list{max-height:460px;overflow-y:auto;border-bottom:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:minmax(112px,34%) 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.srow .meta{display:grid;gap:2px;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.srow .tok{font-weight:500}
+.srow .val{color:var(--muted)}
+.srow .sample{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.code{margin:0;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow:auto;max-height:260px;white-space:pre}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+@media (max-width:520px){.pair{grid-template-columns:1fr}.swap{justify-self:start}}
+.colorline{display:flex;gap:8px}
+.colorline input[type=color]{width:44px;height:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--paper);flex:none;cursor:pointer}
+.colorline .txt{text-transform:uppercase}
+.txt[aria-invalid="true"]{border-color:var(--bad)}
+.hint{font-size:13px;color:var(--bad)}
+.result{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:520px){.result{grid-template-columns:1fr}}
+.ratio{font-family:var(--display);font-size:64px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sample{display:grid;gap:6px;padding:16px;border-radius:8px;border:1px solid var(--line);min-width:0}
+.sample .s-lg{font-size:24px;font-weight:700;line-height:1.2}
+.sample .s-sm{font-size:16px}
+.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.chips{grid-template-columns:1fr}}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:0}
+.chip .mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:700;flex:none;color:var(--surface)}
+.chip.pass .mark{background:var(--good)}
+.chip.fail .mark{background:var(--bad)}
+.chip .what{display:grid;line-height:1.25;min-width:0}
+.chip .what small{color:var(--muted);font-size:12px}
+.chip .verdict{margin-left:auto;font-weight:600;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.chip.pass .verdict{color:var(--good)}
+.chip.fail .verdict{color:var(--bad)}
+.suggest{display:grid;gap:8px}
+.sg{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.sg .sw{width:36px;height:36px;border-radius:6px;border:1px solid var(--line)}
+.sg .info{display:grid;line-height:1.3;min-width:0}
+.sg .info b{font-family:var(--mono);font-weight:500;font-size:14px}
+.sg .info span{font-size:12px;color:var(--muted)}
+.sg.ok{grid-template-columns:1fr;color:var(--good);font-size:14px;font-weight:600}
+</style>
+
+<style>
+.proof{margin:20px 0 0;padding-bottom:48px}
+.proof-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.proof-head h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.05}
+.frame-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.frame{width:1440px;transform-origin:0 0;overflow:hidden;background:var(--p-bg);color:var(--p-fg);font-size:var(--t-base);line-height:var(--l-base);padding:40px 96px 56px}
+.frame *{margin:0}
+.pnav{display:flex;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid var(--p-rule)}
+.pnav nav{display:flex;gap:32px;font-size:var(--t-base)}
+.plogo{font-weight:600;font-size:var(--t-lg);line-height:var(--l-lg)}
+.pbtn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--p-fg);color:var(--p-bg);font-weight:600;font-size:var(--t-base);line-height:1.2}
+.pbtn.sm{padding:9px 18px;font-size:var(--t-sm)}
+.phero{display:grid;gap:20px;padding:72px 0 64px;max-width:960px}
+.peyebrow{font-size:var(--t-xs);line-height:var(--l-xs);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.phero h2{font-size:var(--t-5xl);line-height:var(--l-5xl);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
+.plead{font-size:var(--t-lg);line-height:var(--l-lg);max-width:44em}
+.pactions{display:flex;align-items:center;gap:28px;margin-top:8px}
+.plink{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{display:grid;gap:10px;padding:28px;border:1px solid var(--p-rule);border-radius:16px;align-content:start}
+.pcard h3{font-size:var(--t-xl);line-height:var(--l-xl);font-weight:600}
+.pcard p{font-size:var(--t-base);line-height:var(--l-base)}
+.pcard small{font-size:var(--t-sm);line-height:var(--l-sm);opacity:.85}
+.pfoot{margin-top:40px;font-size:var(--t-xs);line-height:var(--l-xs)}
+footer.credit{padding:0 0 48px;font-size:14px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+footer.credit a{color:var(--ink);text-underline-offset:3px}
+</style>
+<div class="wrap">
+  <section class="proof" aria-labelledby="proofH">
+    <div class="proof-head"><h2 id="proofH">1440px proof</h2><span class="tag" id="proofTag"></span></div>
+    <div class="frame-wrap" id="frameWrap">
+      <div class="frame" id="frame">
+        <div class="pnav"><span class="plogo">Northfield</span><nav><span>Work</span><span>Journal</span><span>About</span></nav><span class="pbtn sm">Book a call</span></div>
+        <div class="phero">
+          <p class="peyebrow">Independent design studio</p>
+          <h2>Calm interfaces for busy teams</h2>
+          <p class="plead">We design product screens, design systems and the small details between them. Every size on this page comes from the scale above.</p>
+          <div class="pactions"><span class="pbtn">See the work</span><span class="plink">Read the journal</span></div>
+        </div>
+        <div class="pcards">
+          <div class="pcard"><h3>Product design</h3><p>Flows, screens and prototypes that ship without a rewrite in week three.</p><small>Typical engagement: 6 to 10 weeks</small></div>
+          <div class="pcard"><h3>Design systems</h3><p>Tokens, components and documentation your engineers will actually use.</p><small>Typical engagement: 8 to 12 weeks</small></div>
+          <div class="pcard"><h3>Design audits</h3><p>A clear list of what to fix first, ranked by effect on your users.</p><small>Typical engagement: 2 weeks</small></div>
+        </div>
+        <p class="pfoot">Northfield Studio, 2026. Small print is set at the smallest step.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="credit"><span>Built by Israel with Claude.</span><a href="https://israelnnaoma.com">israelnnaoma.com</a></footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var STEPS = [[-2,'xs'],[-1,'sm'],[0,'base'],[1,'lg'],[2,'xl'],[3,'2xl'],[4,'3xl'],[5,'4xl'],[6,'5xl']];
+  var FONTS = {
+    body:{name:'Instrument Sans',stack:'"Instrument Sans", system-ui, sans-serif'},
+    serif:{name:'Newsreader',stack:'Newsreader, Georgia, serif'},
+    mono:{name:'DM Mono',stack:'"DM Mono", ui-monospace, monospace'}
+  };
+  var state = {base:16, ratio:1.25, font:'body', fg:'#7C8AA5', bg:'#FFFFFF'};
+
+  /* ---------- helpers ---------- */
+  function lhFor(px){return px<=20?1.5:px<=32?1.3:px<=48?1.2:1.1}
+  function fmt(n){return String(+n.toFixed(2))}
+  function rem(px){return String(+(px/16).toFixed(3))}
+  function sizes(){return STEPS.map(function(s){return {n:s[0],name:s[1],px:state.base*Math.pow(state.ratio,s[0])}})}
+
+  function parseHex(s){
+    s=String(s).trim().replace(/^#/,'');
+    if(/^[0-9a-f]{3}$/i.test(s)) s=s.split('').map(function(c){return c+c}).join('');
+    if(!/^[0-9a-f]{6}$/i.test(s)) return null;
+    return [0,2,4].map(function(i){return parseInt(s.slice(i,i+2),16)});
+  }
+  function toHex(rgb){return '#'+rgb.map(function(v){return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+  function lum(c){
+    var f=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+    return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]);
+  }
+  function ratio(a,b){var la=lum(a),lb=lum(b);return (Math.max(la,lb)+0.05)/(Math.min(la,lb)+0.05)}
+  function rgb2hsl(c){
+    var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0,s=0,l=(mx+mn)/2;
+    if(d){
+      s=d/(1-Math.abs(2*l-1));
+      if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;
+      h*=60;if(h<0)h+=360;
+    }
+    return [h,s,l];
+  }
+  function hsl2rgb(c){
+    var h=c[0],s=c[1],l=c[2],k=(1-Math.abs(2*l-1))*s,x=k*(1-Math.abs((h/60)%2-1)),m=l-k/2,r=0,g=0,b=0;
+    if(h<60){r=k;g=x}else if(h<120){r=x;g=k}else if(h<180){g=k;b=x}else if(h<240){g=x;b=k}else if(h<300){r=x;b=k}else{r=k;b=x}
+    return [(r+m)*255,(g+m)*255,(b+m)*255].map(Math.round);
+  }
+  function nearest(fg,bg,target){
+    var cur=ratio(fg,bg);
+    if(cur>=target) return {same:true,rgb:fg,ratio:cur};
+    var hsl=rgb2hsl(fg),best=null;
+    [-1,1].forEach(function(dir){
+      for(var i=1;i<=200;i++){
+        var nl=hsl[2]+dir*i*0.005;
+        if(nl<0||nl>1)break;
+        var rgb=hsl2rgb([hsl[0],hsl[1],nl]),r=ratio(rgb,bg);
+        if(r>=target){if(!best||i<best.i)best={rgb:rgb,ratio:r,i:i};break}
+      }
+    });
+    if(best)return best;
+    var alt=lum(bg)>0.179?[0,0,0]:[255,255,255];
+    return {rgb:alt,ratio:ratio(alt,bg),fallback:true};
+  }
+  function floor2(n){return (Math.floor(n*100)/100).toFixed(2)}
+
+  /* ---------- type scale ---------- */
+  function renderScale(){
+    var rows=sizes(), f=FONTS[state.font];
+    $('baseOut').textContent=state.base+'px';
+    $('scaleTag').textContent='Base '+state.base+'px · ratio '+state.ratio;
+    $('scaleRows').innerHTML=rows.slice().reverse().map(function(s){
+      return '<div class="srow" role="listitem"><div class="meta"><span class="tok">--text-'+s.name+'</span><span class="val">'+fmt(s.px)+'px · '+rem(s.px)+'rem</span></div>'+
+        '<div class="sample" style="font-family:'+f.stack.replace(/"/g,'&quot;')+';font-size:'+s.px+'px;line-height:'+lhFor(s.px)+'">Quiet type</div></div>';
+    }).join('');
+    var css=':root {\n  --font-body: '+f.stack+';\n  --scale-ratio: '+state.ratio+';\n'+
+      rows.map(function(s){return '  --text-'+s.name+': '+rem(s.px)+'rem; /* '+fmt(s.px)+'px */\n  --text-'+s.name+'-lh: '+lhFor(s.px)+';'}).join('\n')+'\n}';
+    $('cssOut').textContent=css;
+  }
+
+  /* ---------- contrast ---------- */
+  function renderContrast(){
+    var fg=parseHex(state.fg),bg=parseHex(state.bg),r=ratio(fg,bg);
+    $('fgPick').value=state.fg.toLowerCase();$('bgPick').value=state.bg.toLowerCase();
+    if(document.activeElement!==$('fgText'))$('fgText').value=state.fg;
+    if(document.activeElement!==$('bgText'))$('bgText').value=state.bg;
+    $('ratio-out').textContent=floor2(r)+':1';
+    var sm=$('sample');sm.style.color=state.fg;sm.style.background=state.bg;
+    var tests=[['Normal text','AA','4.5:1',4.5],['Large text','AA','3:1',3],['Normal text','AAA','7:1',7],['Large text','AAA','4.5:1',4.5],['UI and graphics','AA','3:1',3]];
+    $('chips').innerHTML=tests.map(function(t){
+      var ok=r>=t[3];
+      return '<li class="chip '+(ok?'pass':'fail')+'"><span class="mark" aria-hidden="true">'+(ok?'✓':'✕')+'</span><span class="what"><span>'+t[0]+' '+t[1]+'</span><small>needs '+t[2]+'</small></span><span class="verdict">'+(ok?'Pass':'Fail')+'</span></li>';
+    }).join('');
+    $('suggest').innerHTML=[['AA',4.5],['AAA',7]].map(function(t){
+      var n=nearest(fg,bg,t[1]);
+      if(n.same)return '<div class="sg ok"><span>✓ Your text color already meets '+t[0]+' for normal text.</span></div>';
+      var hex=toHex(n.rgb);
+      return '<div class="sg"><span class="sw" style="background:'+hex+'"></span><span class="info"><b>'+hex+'</b><span>'+t[0]+' normal text · '+floor2(n.ratio)+':1'+(n.fallback?' · closest in black or white':'')+'</span></span><button class="btn small" type="button" data-apply="'+hex+'">Use this</button></div>';
+    }).join('');
+  }
+
+  /* ---------- 1440 proof ---------- */
+  function renderProof(){
+    var fr=$('frame'),rows=sizes(),f=FONTS[state.font];
+    rows.forEach(function(s){
+      fr.style.setProperty('--t-'+s.name,s.px+'px');
+      fr.style.setProperty('--l-'+s.name,String(lhFor(s.px)));
+    });
+    var fg=parseHex(state.fg);
+    fr.style.setProperty('--p-fg',state.fg);
+    fr.style.setProperty('--p-bg',state.bg);
+    fr.style.setProperty('--p-rule','color-mix(in srgb, '+state.fg+' 28%, transparent)');
+    fr.style.fontFamily=f.stack;
+    fit();
+  }
+  function fit(){
+    var wrap=$('frameWrap'),fr=$('frame'),w=wrap.clientWidth||1440,s=Math.min(1,w/1440);
+    fr.style.transform='scale('+s+')';
+    wrap.style.height=Math.ceil(fr.offsetHeight*s)+'px';
+    $('proofTag').textContent='1440px wide, shown at '+Math.round(s*100)+'%';
+  }
+
+  function renderAll(){renderScale();renderContrast();renderProof()}
+
+  /* ---------- events ---------- */
+  $('base').addEventListener('input',function(e){state.base=+e.target.value;renderAll()});
+  $('ratio').addEventListener('change',function(e){state.ratio=+e.target.value;renderAll()});
+  $('font').addEventListener('change',function(e){state.font=e.target.value;renderAll()});
+
+  function bindColor(key,pickId,textId){
+    $(pickId).addEventListener('input',function(e){state[key]=e.target.value.toUpperCase();$(textId).removeAttribute('aria-invalid');$('hexHint').hidden=true;renderContrast();renderProof()});
+    $(textId).addEventListener('input',function(e){
+      var v=e.target.value.trim();if(v&&v[0]!=='#')v='#'+v;
+      var rgb=parseHex(v);
+      if(rgb){state[key]=toHex(rgb);e.target.removeAttribute('aria-invalid');$('hexHint').hidden=true;renderContrast();renderProof()}
+      else{e.target.setAttribute('aria-invalid','true');$('hexHint').hidden=false}
+    });
+    $(textId).addEventListener('blur',function(e){e.target.removeAttribute('aria-invalid');$('hexHint').hidden=true;e.target.value=state[key]});
+  }
+  bindColor('fg','fgPick','fgText');
+  bindColor('bg','bgPick','bgText');
+
+  $('swap').addEventListener('click',function(){var t=state.fg;state.fg=state.bg;state.bg=t;renderContrast();renderProof()});
+  $('suggest').addEventListener('click',function(e){
+    var b=e.target.closest('[data-apply]');
+    if(b){state.fg=b.getAttribute('data-apply');renderContrast();renderProof()}
+  });
+
+  $('copyCss').addEventListener('click',function(){
+    var btn=this,text=$('cssOut').textContent;
+    function done(msg){var old='Copy CSS';btn.textContent=msg;setTimeout(function(){btn.textContent=old},1600)}
+    function fallback(){
+      try{var r=document.createRange();r.selectNodeContents($('cssOut'));var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);done('Selected, press copy')}catch(e){done('Select the CSS to copy')}
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done('Copied')},fallback)}
+      else fallback();
+    }catch(e){fallback()}
+  });
+
+  if('ResizeObserver' in window){new ResizeObserver(fit).observe($('frameWrap'))}
+  else window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderProof()});
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
