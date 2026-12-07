@@ -13,9 +13,11 @@ export const viewport: Viewport = {
 };
 
 /* Fonts load from Google Fonts in the browser. next/font/google would fetch them at build time,
-   which is not possible in every build environment. */
+   which is not possible in every build environment.
+   Site fonts: EB Garamond for headings, 42dot Sans for body text, JetBrains Mono for labels and values.
+   Instrument Sans, Newsreader and DM Mono are only the typeface choices inside the type scale tool. */
 const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap";
+  "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=42dot+Sans:wght@300..800&family=JetBrains+Mono:wght@400;500&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap";
 
 export default function RootLayout({
   children,

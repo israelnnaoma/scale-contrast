@@ -31,7 +31,7 @@
 :root{
   --paper:#09090B;--surface:#121215;--ink:#F4F4F5;--muted:#A3A3AB;--line:#2A2A30;
   --accent:#FF6A3D;--on-accent:#09090B;--good:#52D39A;--bad:#FF8A80;
-  --display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --display:"EB Garamond",Georgia,serif;--body:"42dot Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 html{scroll-behavior:smooth}
