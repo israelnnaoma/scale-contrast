@@ -526,7 +526,7 @@ button, input, select { font: inherit; color: inherit; }
    1440px proof
    ============================================================ */
 
-.frame-wrap { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--canvas); box-shadow: inset 0 0 0 1px var(--line); }
+.frame-wrap { position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--canvas); }
 .frame { width: 1440px; transform-origin: 0 0; overflow: hidden; background: var(--p-bg); color: var(--p-fg); font-size: var(--t-base); line-height: var(--l-base); padding: 40px 96px 56px; }
 .frame * { margin: 0; }
 .pnav { display: flex; align-items: center; justify-content: space-between; padding-bottom: 28px; border-bottom: 1px solid var(--p-rule); }
