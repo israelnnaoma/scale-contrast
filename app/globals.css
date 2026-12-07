@@ -311,3 +311,5 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 .foot-terrain{position:relative;height:340px;margin-top:24px}
 .ascii-terrain{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%);mask-image:linear-gradient(to bottom,transparent,#000 18%)}
 @media (max-width:600px){.foot-terrain{height:220px;margin-top:20px}.ascii-field{-webkit-mask-image:radial-gradient(ellipse 70% 45% at 50% 50%,transparent 0,transparent 60%,#000 100%);mask-image:radial-gradient(ellipse 70% 45% at 50% 50%,transparent 0,transparent 60%,#000 100%)}}
+/* Status line takes no space until there is something to say (progress or an error) */
+.hero .status:empty{min-height:0;margin-top:0}

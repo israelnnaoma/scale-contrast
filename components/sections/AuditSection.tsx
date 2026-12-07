@@ -23,7 +23,7 @@ export default function AuditSection() {
   const [device, setDevice] = useState<Device>("desktop");
   const [running, setRunning] = useState(false);
   const [status, setStatus] = useState({
-    message: "Paste a public web address and press Run audit. It takes 10 to 30 seconds.",
+    message: "",
     error: false,
   });
   const [report, setReport] = useState<AuditReport | null>(null);
