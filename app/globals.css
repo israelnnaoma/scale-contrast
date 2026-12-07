@@ -30,7 +30,7 @@
    Display serif for headlines, mono for labels, coral accent used for actions only. */
 :root{
   --paper:#09090B;--surface:#121215;--ink:#F4F4F5;--muted:#A3A3AB;--line:#2A2A30;
-  --accent:#FF6A3D;--on-accent:#09090B;--good:#52D39A;--bad:#FF8A80;
+  --accent:#FFFFFF;--on-accent:#09090B;--good:#52D39A;--bad:#FF8A80;
   --display:"EB Garamond",Georgia,serif;--body:"42dot Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
@@ -174,7 +174,7 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 .btn.small.light,.btn.small.ghost{min-height:36px}
 /* ---- hero ---- */
 .hero{position:relative;overflow:hidden;padding:96px 0 72px;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 0%,rgba(255,106,61,.2),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 100%,24px 24px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
 .hero>*{position:relative}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.02em;max-width:860px;margin:20px auto 0}
 .hero h1 em{font-style:normal;color:var(--accent)}
@@ -231,7 +231,7 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 .cap .n{font-family:var(--mono);font-size:13px;color:var(--accent)}
 /* ---- cta + footer ---- */
 .cta{padding:112px 0 0}
-.cta-in{border:1px solid var(--line);border-radius:24px;padding:72px 24px;text-align:center;display:grid;gap:28px;justify-items:center;background:radial-gradient(60% 120% at 50% 100%,rgba(255,106,61,.16),transparent 70%),var(--surface)}
+.cta-in{border:1px solid var(--line);border-radius:24px;padding:72px 24px;text-align:center;display:grid;gap:28px;justify-items:center;background:var(--surface)}
 .cta-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 footer.credit{padding:40px 0 48px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 footer.credit a{color:var(--ink);text-underline-offset:3px}
