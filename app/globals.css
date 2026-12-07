@@ -267,84 +267,13 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.shade{transition:none}.shade:hover{transform:none}}
 
 
-/* ============================================================
-   Pixel controls (after overmindlab.ai): a 4px square cut from
-   each corner with clip-path, and a 1px stepped outline drawn
-   from background layers so it follows the cut corners.
-   Outline #6B6B75 is 3:1+ against the surfaces (WCAG 1.4.11).
-   Focus can't use an outside outline (clip-path would cut it),
-   so the stepped outline turns orange and thickens instead.
-   ============================================================ */
-:root{--px-line:#6B6B75;--px-fill:var(--paper);--px:4px}
-.px,.btn,select,.txt,.cmd,.colorline input[type=color],.kicker,.kicker-badge,.css-drop summary,.card,.cap article,.cta-in,.tile,.crit,.chip,.sg,.sw-row .sw{
-  --pl:var(--px-line);--pf:var(--px-fill);
-  border:0!important;border-radius:0!important;
-  clip-path:polygon(var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)),0 var(--px),var(--px) var(--px));
-  background:
-    linear-gradient(var(--pl),var(--pl)) left var(--px) top 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left 0 top var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right var(--px) top 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right 0 top var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) bottom 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left 0 bottom var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right var(--px) bottom 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right 0 bottom var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) top 0/calc(100% - 2 * var(--px)) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) bottom 0/calc(100% - 2 * var(--px)) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left 0 top var(--px)/1px calc(100% - 2 * var(--px)) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right 0 top var(--px)/1px calc(100% - 2 * var(--px)) no-repeat,
-    var(--pf)!important;
-}
-/* Native select arrow is replaced, so the drawn arrow goes on top of the layers */
-select{-webkit-appearance:none;appearance:none;padding-right:44px!important;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F4F4F5' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E") right 16px center/12px 8px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) top 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left 0 top var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right var(--px) top 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right 0 top var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) bottom 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left 0 bottom var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right var(--px) bottom 0/1px calc(var(--px) + 1px) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right 0 bottom var(--px)/calc(var(--px) + 1px) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) top 0/calc(100% - 2 * var(--px)) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left var(--px) bottom 0/calc(100% - 2 * var(--px)) 1px no-repeat,
-    linear-gradient(var(--pl),var(--pl)) left 0 top var(--px)/1px calc(100% - 2 * var(--px)) no-repeat,
-    linear-gradient(var(--pl),var(--pl)) right 0 top var(--px)/1px calc(100% - 2 * var(--px)) no-repeat,
-    var(--pf)!important;
-}
-/* Fills */
-.btn{--pf:var(--surface)}
-.btn.ghost{--pf:transparent}
-.btn.solid,.btn.light{--pf:var(--accent);--pl:var(--accent);color:var(--on-accent)}
-.btn.solid:hover,.btn.light:hover{--pf:#F28A45;--pl:#F28A45}
-.btn:hover{--pl:var(--ink)}
-.cmd{--pf:rgba(255,255,255,.04);--pl:var(--px-line);--px:6px;-webkit-backdrop-filter:none;backdrop-filter:none}
-.cmd:focus-within{outline:0}
-.cmd select{--pf:#1C1C20}
-.colorline input[type=color]{--pf:var(--paper)}
-/* Focus: thicker orange outline inside the shape */
-.btn:focus-visible,select:focus-visible,.txt:focus,.colorline input[type=color]:focus-visible,.cmd:focus-within{outline:0;--pl:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
-.btn.solid:focus-visible,.btn.light:focus-visible{--pl:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-/* Eyebrow pill in the same pixel style: white pill, orange badge */
-.kicker{--pf:#FFFFFF;--pl:#D4D4D8;padding:5px 20px 5px 5px}
-.kicker-badge{--pf:var(--accent);--pl:var(--accent);--px:3px}
-/* Section frames and cards in the same pixel style */
-.card,.cap article,.cta-in{--pf:var(--surface);--pl:var(--px-line);--px:6px}
-.tile,.crit,.chip,.sg{--pf:transparent;--pl:var(--px-line)}
-.sw-row .sw{--pf:#FFFFFF;--pl:#FFFFFF;--px:6px}
-/* Frames that show the user's own colors keep their fill and only get the cut corners */
-.result .sample,.frame-wrap,.ramp,.sg .sw{border:0!important;border-radius:0!important;--px:4px;
-  clip-path:polygon(var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)),0 var(--px),var(--px) var(--px))}
-.frame-wrap,.ramp{--px:6px}
-.sg .sw{--px:3px}
 /* Phones: hero headline stays within two lines (measured at 360 and 390px) */
 @media (max-width:600px){.hero h1{font-size:clamp(28px,9.2vw,40px);line-height:1.05}}
 /* CSS variables dropdown (closed until clicked) */
-.css-drop summary{--pf:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;cursor:pointer;list-style:none;font-weight:600}
+.css-drop summary{background:var(--paper);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;cursor:pointer;list-style:none;font-weight:600}
 .css-drop summary::-webkit-details-marker{display:none}
-.css-drop summary:hover{--pl:var(--ink)}
-.css-drop summary:focus-visible{outline:0;--pl:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.css-drop summary:hover{border-color:var(--ink)}
+.css-drop summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .css-drop .chev{transition:transform .15s}
 .css-drop[open] .chev{transform:rotate(180deg)}
 .css-drop-body{display:grid;gap:12px;margin-top:12px}
