@@ -1,5 +1,5 @@
 /* ui farm audit proxy (Cloudflare Worker).
-   Holds the PageSpeed Insights key as a secret (env.PSI_KEY) so it never reaches the browser.
+   Holds the PageSpeed Insights key as a Cloudflare secret (any name, PSI_KEY preferred) so it never reaches the browser.
    - Only answers requests from the ui farm site (checked by the Origin header).
    - Reuses a result for the same page and device for one hour, to save quota.
    - Never echoes the key back in a response.
@@ -33,7 +33,14 @@ export default {
     } catch {
       return json({ error: { message: "Give a full public web address, like https://example.com" } }, 400, cors);
     }
-    if (!env.PSI_KEY) return json({ error: { message: "The audit server has no API key set." } }, 500, cors);
+    // The key may be saved under PSI_KEY or another name; take the first secret that looks like a Google key.
+    const key = [env.PSI_KEY, env["ui-farm-key"], ...Object.values(env)]
+      .map((v) => (typeof v === "string" ? v.trim() : ""))
+      .find((v) => /^AIza[0-9A-Za-z_-]{20,}$/.test(v));
+    if (!key) {
+      const names = Object.keys(env).join(", ") || "none";
+      return json({ error: { message: `The audit server has no API key set. Secret names found: ${names}.` } }, 500, cors);
+    }
 
     const cache = caches.default;
     const cacheKey = new Request(`https://ui-farm-audit.cache/?url=${encodeURIComponent(href)}&strategy=${strategy}`);
@@ -50,10 +57,10 @@ export default {
     api.searchParams.set("category", "ACCESSIBILITY");
     api.searchParams.set("strategy", strategy);
     api.searchParams.set("locale", "en");
-    api.searchParams.set("key", env.PSI_KEY);
+    api.searchParams.set("key", key);
 
     const upstream = await fetch(api.toString());
-    const body = (await upstream.text()).split(env.PSI_KEY).join("[key]");
+    const body = (await upstream.text()).split(key).join("[key]");
     const res = new Response(body, {
       status: upstream.status,
       headers: { ...cors, "Content-Type": "application/json", "Cache-Control": `public, max-age=${CACHE_SECONDS}` },
