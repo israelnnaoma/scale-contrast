@@ -276,7 +276,7 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
    so the stepped outline turns orange and thickens instead.
    ============================================================ */
 :root{--px-line:#6B6B75;--px-fill:var(--paper);--px:4px}
-.px,.btn,select,.txt,.cmd,.colorline input[type=color],.kicker,.kicker-badge{
+.px,.btn,select,.txt,.cmd,.colorline input[type=color],.kicker,.kicker-badge,.card,.cap article,.cta-in,.tile,.crit,.chip,.sg,.sw-row .sw{
   --pl:var(--px-line);--pf:var(--px-fill);
   border:0!important;border-radius:0!important;
   clip-path:polygon(var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)),0 var(--px),var(--px) var(--px));
@@ -329,3 +329,12 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px!important;
 /* Eyebrow pill in the same pixel style: white pill, orange badge */
 .kicker{--pf:#FFFFFF;--pl:#D4D4D8;padding:5px 20px 5px 5px}
 .kicker-badge{--pf:var(--accent);--pl:var(--accent);--px:3px}
+/* Section frames and cards in the same pixel style */
+.card,.cap article,.cta-in{--pf:var(--surface);--pl:var(--px-line);--px:6px}
+.tile,.crit,.chip,.sg{--pf:transparent;--pl:var(--px-line)}
+.sw-row .sw{--pf:#FFFFFF;--pl:#FFFFFF;--px:6px}
+/* Frames that show the user's own colors keep their fill and only get the cut corners */
+.result .sample,.frame-wrap,.ramp,.sg .sw{border:0!important;border-radius:0!important;--px:4px;
+  clip-path:polygon(var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)),0 var(--px),var(--px) var(--px))}
+.frame-wrap,.ramp{--px:6px}
+.sg .sw{--px:3px}
