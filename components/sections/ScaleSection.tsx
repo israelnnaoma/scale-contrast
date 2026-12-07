@@ -106,17 +106,23 @@ export default function ScaleSection() {
               </div>
             ))}
           </div>
-          <div className="field">
-            <div className="card-head">
-              <span className="label">CSS variables</span>
+          {/* Closed by default; the summary is the toggle button. */}
+          <details className="css-drop">
+            <summary>
+              <span>CSS variables</span>
+              <svg className="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+                <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+              </svg>
+            </summary>
+            <div className="css-drop-body">
               <button className="btn small solid" type="button" onClick={copy}>
                 {copyLabel}
               </button>
+              <pre className="code" ref={cssRef} tabIndex={0}>
+                {css}
+              </pre>
             </div>
-            <pre className="code" ref={cssRef} tabIndex={0}>
-              {css}
-            </pre>
-          </div>
+          </details>
         </section>
       </div>
     </section>
