@@ -31,10 +31,23 @@ Large text means at least 18pt (24px), or 14pt (about 18.66px) bold. Ratios are 
 - Automated testing covers only part of WCAG. A clean result does not mean a page conforms. Caption quality, keyboard order and meaningful alt text still need a person.
 - Browsers block this call in some sandboxed previews, so use the GitHub Pages version.
 
-## Run it
+## Stack
 
-There is no build step. Open `index.html` in a browser. Fonts load from Google Fonts.
+Same stack as my portfolio: Next.js 16 (App Router), React 19, strict TypeScript, Tailwind CSS v4, ESLint 9. It is a static export, so there is no server.
 
-## Built with
+- `lib/` contrast math, type scale, WCAG mapping, PageSpeed Insights client
+- `components/` page sections and a shared provider for colors and scale
+- `types/` audit types
+- `docs/` the exported site that GitHub Pages serves (generated, committed)
 
-Made in an evening with Claude. Plain HTML, CSS and JavaScript, no dependencies.
+## Run
+
+```bash
+npm install
+npm run dev        # http://localhost:3000/scale-contrast
+npm run typecheck
+npm run lint
+npm run build      # exports to docs/ and adds docs/.nojekyll
+```
+
+GitHub Pages is set to deploy from the `main` branch, `/docs` folder. The earlier single-file version is kept in `legacy/index.html`.
