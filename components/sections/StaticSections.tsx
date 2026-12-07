@@ -94,9 +94,6 @@ export function SiteFooter() {
           Built by <a href="https://israelnnaoma.com">Israel Nnaoma</a>
         </p>
       </div>
-      <div className="foot-terrain">
-        <AsciiField variant="terrain" />
-      </div>
     </footer>
   );
 }
