@@ -7,6 +7,7 @@ import { useWorkbench } from "@/components/providers";
 export default function ScaleSection() {
   const { base, ratio, font, setBase, setRatio, setFont } = useWorkbench();
   const [copyLabel, setCopyLabel] = useState("Copy CSS");
+  const [cssOpen, setCssOpen] = useState(false);
   const cssRef = useRef<HTMLPreElement>(null);
 
   const steps = computeScale(base, ratio).reverse();
@@ -22,18 +23,21 @@ export default function ScaleSection() {
       await navigator.clipboard.writeText(css);
       flash("Copied");
     } catch {
-      // Clipboard can be blocked in sandboxed frames: select the text so the viewer can copy it.
-      const node = cssRef.current;
-      if (node) {
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        const sel = window.getSelection();
-        sel?.removeAllRanges();
-        sel?.addRange(range);
-        flash("Selected, press copy");
-      } else {
-        flash("Select the CSS to copy");
-      }
+      // Clipboard can be blocked in sandboxed frames: open the code and select it so the viewer can copy it.
+      setCssOpen(true);
+      setTimeout(() => {
+        const node = cssRef.current;
+        if (node) {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+          flash("Selected, press copy");
+        } else {
+          flash("Select the CSS to copy");
+        }
+      }, 0);
     }
   }
 
@@ -106,23 +110,29 @@ export default function ScaleSection() {
               </div>
             ))}
           </div>
-          {/* Closed by default; the summary is the toggle button. */}
-          <details className="css-drop">
-            <summary>
-              <span>CSS variables</span>
-              <svg className="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
-                <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
-              </svg>
-            </summary>
-            <div className="css-drop-body">
-              <button className="btn small solid" type="button" onClick={copy}>
+          {/* Copy is always available; the code itself stays hidden until the toggle is opened. */}
+          <div className="css-drop">
+            <div className="css-drop-head">
+              <button
+                className="css-toggle"
+                type="button"
+                aria-expanded={cssOpen}
+                aria-controls="cssCode"
+                onClick={() => setCssOpen((v) => !v)}
+              >
+                <span>CSS variables</span>
+                <svg className="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+                  <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+                </svg>
+              </button>
+              <button className="btn solid css-copy" type="button" onClick={copy}>
                 {copyLabel}
               </button>
-              <pre className="code" ref={cssRef} tabIndex={0}>
-                {css}
-              </pre>
             </div>
-          </details>
+            <pre className="code" id="cssCode" ref={cssRef} tabIndex={0} hidden={!cssOpen}>
+              {css}
+            </pre>
+          </div>
         </section>
       </div>
     </section>

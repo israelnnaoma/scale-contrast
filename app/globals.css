@@ -269,15 +269,15 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 
 /* Phones: hero headline stays within two lines (measured at 360 and 390px) */
 @media (max-width:600px){.hero h1{font-size:clamp(28px,9.2vw,40px);line-height:1.05}}
-/* CSS variables dropdown (closed until clicked) */
-.css-drop summary{background:var(--paper);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;cursor:pointer;list-style:none;font-weight:600}
-.css-drop summary::-webkit-details-marker{display:none}
-.css-drop summary:hover{border-color:var(--ink)}
-.css-drop summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* CSS variables: Copy always visible, code hidden until the toggle is opened */
+.css-drop{display:grid;gap:12px}
+.css-drop-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.css-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer;text-align:left}
+.css-toggle:hover{border-color:var(--ink)}
+.css-copy{min-height:48px}
 .css-drop .chev{transition:transform .15s}
-.css-drop[open] .chev{transform:rotate(180deg)}
-.css-drop-body{display:grid;gap:12px;margin-top:12px}
-.css-drop-body .btn{justify-self:end}
+.css-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.css-drop .code[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.css-drop .chev{transition:none}}
 /* Phones: one inner padding for every section frame */
 @media (max-width:600px){
