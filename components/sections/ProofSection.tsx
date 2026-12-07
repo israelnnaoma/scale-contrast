@@ -47,13 +47,13 @@ export default function ProofSection() {
   }
 
   return (
-    <section className="wrap split proof" id="proof" style={{ display: "block" }}>
-      <div className="side" style={{ position: "static", maxWidth: 640 }}>
-        <p className="label">03 / 1440px proof</p>
-        <h2>See it on a real page width.</h2>
-        <p>Your scale and your colors, applied to a 1440px page and scaled to fit your screen.</p>
-      </div>
-      <div className="proof-head">
+    <section className="hsec" id="proof">
+      <div className="fhead fhead-row">
+        <div>
+          <p className="label">03 / 1440px proof</p>
+          <h2>See it on a real page width.</h2>
+          <p className="fsub">Your scale and your colors, applied to a 1440px page and scaled to fit your screen.</p>
+        </div>
         <span className="tag">1440px wide, shown at {Math.round(scale * 100)}%</span>
       </div>
       <div className="frame-wrap" ref={wrapRef}>

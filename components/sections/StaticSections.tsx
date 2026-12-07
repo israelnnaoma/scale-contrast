@@ -2,12 +2,10 @@ import { SUCCESS_CRITERIA } from "@/lib/wcag";
 
 const REPO_URL = "https://github.com/israelnnaoma/scale-contrast";
 
-const linkButton = { display: "inline-grid", placeItems: "center", textDecoration: "none" } as const;
-
 export function SiteNav() {
   return (
     <header className="nav">
-      <div className="wrap nav-in">
+      <div className="nav-in">
         <a className="logo" href="#audit" aria-label="Scale and Contrast, home">
           <i>Aa</i>
           <span>Scale &amp; Contrast</span>
@@ -19,11 +17,8 @@ export function SiteNav() {
           <a href="#proof">1440px proof</a>
         </nav>
         <div className="nav-cta">
-          <a className="btn small ghost" style={linkButton} href={REPO_URL}>
+          <a className="nav-link" href={REPO_URL}>
             GitHub
-          </a>
-          <a className="btn small light" style={linkButton} href="#audit">
-            Run an audit
           </a>
         </div>
       </div>
@@ -33,7 +28,7 @@ export function SiteNav() {
 
 export function CriteriaStrip() {
   return (
-    <section className="wrap strip" aria-labelledby="stripH">
+    <section className="strip" aria-labelledby="stripH">
       <div className="strip-in">
         <p className="label" id="stripH">
           Success criteria the audit maps to
@@ -55,14 +50,16 @@ export function CriteriaStrip() {
 
 export function LimitsSection() {
   return (
-    <section className="wrap limits" aria-labelledby="limH">
-      <p className="label">Read this before you post a score</p>
-      <h2 id="limH">Automated checks are a start.</h2>
-      <p className="lead">
+    <section className="hsec" aria-labelledby="limH">
+      <div className="fhead">
+        <p className="label">Read this before you post a score</p>
+        <h2 id="limH">Automated checks are a start.</h2>
+        <p className="fsub">
         Missing alt text, low contrast and unlabeled buttons are easy for software to find. Whether alt text is
         meaningful, captions are accurate or the keyboard order makes sense still needs a person. The audit lists the
         manual checks Lighthouse flags, so you know what is left.
-      </p>
+        </p>
+      </div>
       <div className="cap">
         <article>
           <span className="n">01</span>
@@ -89,14 +86,14 @@ export function LimitsSection() {
 
 export function CtaSection() {
   return (
-    <section className="wrap cta" aria-labelledby="ctaH">
+    <section className="hsec cta" aria-labelledby="ctaH">
       <div className="cta-in">
         <h2 id="ctaH">Check a page now.</h2>
         <div className="cta-btns">
-          <a className="btn solid" style={linkButton} href="#audit">
+          <a className="btn solid" href="#audit">
             Run an audit
           </a>
-          <a className="btn ghost" style={linkButton} href={REPO_URL}>
+          <a className="btn ghost" href={REPO_URL}>
             View the source
           </a>
         </div>
@@ -107,11 +104,11 @@ export function CtaSection() {
 
 export function SiteFooter() {
   return (
-    <div className="wrap">
-      <footer className="credit">
+    <footer className="credit">
+      <div className="credit-in">
         <span>Built by Israel with Claude.</span>
         <a href="https://israelnnaoma.com">israelnnaoma.com</a>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 }

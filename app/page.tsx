@@ -15,7 +15,8 @@ export default function Page() {
   return (
     <Providers>
       <SiteNav />
-      <main>
+      <main className="page">
+        <div className="home">
         <AuditSection />
         <CriteriaStrip />
         <ContrastSection />
@@ -23,6 +24,7 @@ export default function Page() {
         <ProofSection />
         <LimitsSection />
         <CtaSection />
+        </div>
       </main>
       <SiteFooter />
     </Providers>

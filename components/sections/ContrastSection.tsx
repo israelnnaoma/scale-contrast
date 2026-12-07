@@ -83,19 +83,19 @@ export default function ContrastSection() {
   ];
 
   return (
-    <section className="wrap split" id="contrast">
-      <div className="side">
+    <section className="hsec" id="contrast">
+      <div className="fhead">
         <p className="label">01 / Contrast</p>
         <h2>Fix a failing color pair in one tap.</h2>
-        <p>
+        <p className="fsub">
           Enter a text color and a background. See the ratio, five WCAG checks, and the nearest passing color for AA
           and AAA.
         </p>
       </div>
-      <div>
+      <div className="tool-grid">
         <section className="card" aria-labelledby="contrastH">
           <div className="card-head">
-            <h2 id="contrastH">Contrast</h2>
+            <h3 id="contrastH">Colors</h3>
             <span className="tag">WCAG 2.2 relative luminance</span>
           </div>
           <div className="pair">
@@ -118,7 +118,13 @@ export default function ContrastSection() {
               <span className="s-sm">Normal text at 16px. The quick brown fox jumps over the lazy dog.</span>
             </div>
           </div>
+        </section>
 
+        <section className="card" aria-labelledby="checksH">
+          <div className="card-head">
+            <h3 id="checksH">WCAG checks</h3>
+            <span className="tag">1.4.3 · 1.4.6 · 1.4.11</span>
+          </div>
           <ul className="chips" aria-label="WCAG results">
             {WCAG_TESTS.map((t) => {
               const ok = analysis.ratio >= t.min;

@@ -38,16 +38,16 @@ export default function ScaleSection() {
   }
 
   return (
-    <section className="wrap split" id="scale">
-      <div className="side">
+    <section className="hsec" id="scale">
+      <div className="fhead">
         <p className="label">02 / Type scale</p>
         <h2>A type scale you can paste.</h2>
-        <p>Choose a base size and ratio. Copy nine steps as CSS variables, each with a line height.</p>
+        <p className="fsub">Choose a base size and ratio. Copy nine steps as CSS variables, each with a line height.</p>
       </div>
-      <div>
+      <div className="tool-grid">
         <section className="card" aria-labelledby="scaleH">
           <div className="card-head">
-            <h2 id="scaleH">Type scale</h2>
+            <h3 id="scaleH">Settings</h3>
             <span className="tag">
               Base {base}px · ratio {ratio}
             </span>
@@ -91,6 +91,20 @@ export default function ScaleSection() {
               ))}
             </select>
           </div>
+          <div className="field">
+            <div className="card-head">
+              <span className="label">CSS variables</span>
+              <button className="btn small solid" type="button" onClick={copy}>
+                {copyLabel}
+              </button>
+            </div>
+            <pre className="code" ref={cssRef} tabIndex={0}>
+              {css}
+            </pre>
+          </div>
+        </section>
+
+        <section className="card" aria-label="Scale preview">
           <div className="scale-list" role="list" aria-label="Type scale steps">
             {steps.map((s) => (
               <div className="srow" role="listitem" key={s.name}>
@@ -105,17 +119,6 @@ export default function ScaleSection() {
                 </div>
               </div>
             ))}
-          </div>
-          <div className="field">
-            <div className="card-head">
-              <span className="label">CSS variables</span>
-              <button className="btn small solid" type="button" onClick={copy}>
-                {copyLabel}
-              </button>
-            </div>
-            <pre className="code" ref={cssRef} tabIndex={0}>
-              {css}
-            </pre>
           </div>
         </section>
       </div>

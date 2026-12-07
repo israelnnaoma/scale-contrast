@@ -74,12 +74,15 @@ export default function AuditSection() {
   return (
     <>
       <section className="hero" id="audit" aria-labelledby="heroH">
-        <div className="wrap">
-          <p className="kicker">Free · WCAG 2.2 · No sign-up</p>
+        <div className="hero-in">
+          <p className="eyebrow">
+            <span className="dot" aria-hidden="true" />
+            Free · WCAG 2.2 · No sign-up
+          </p>
           <h1 id="heroH">
             Find the WCAG criteria <em>your page</em> fails.
           </h1>
-          <p className="sub">
+          <p className="lede">
             Paste a web address. Get failing checks grouped by WCAG success criterion, then fix colors, set a type scale
             and see it all on a 1440px page.
           </p>
@@ -132,7 +135,7 @@ export default function AuditSection() {
             {status.message}
           </div>
           <div className="swatches">
-            <p className="label">Contrast ratio of text on white</p>
+            <p className="logos-label">Contrast ratio of text on white</p>
             <div className="sw-row">
               {SWATCHES.map((hex) => {
                 const r = contrastRatio(hexToRgb(hex), WHITE);
@@ -152,7 +155,7 @@ export default function AuditSection() {
         </div>
       </section>
 
-      <section className="wrap results" id="results" aria-label="Audit results">
+      <section className="results" id="results" aria-label="Audit results">
         {report && <AuditResults report={report} onUseColors={useColors} />}
       </section>
     </>
