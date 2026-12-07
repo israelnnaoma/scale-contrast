@@ -102,7 +102,7 @@ export default function AuditSection() {
           </div>
           <div className="swatches">
             <p className="label">Contrast ratio of text on white</p>
-            <div className="sw-row">
+            <div className="sw-row" role="region" aria-label="Contrast ratios of grey text on white, scroll sideways for more" tabIndex={0}>
               {SWATCHES.map((hex) => {
                 const r = contrastRatio(hexToRgb(hex), WHITE);
                 const ok = r >= 4.5;

@@ -5,7 +5,6 @@ import ShadesSection from "@/components/sections/ShadesSection";
 import ScaleSection from "@/components/sections/ScaleSection";
 import ProofSection from "@/components/sections/ProofSection";
 import {
-  CriteriaStrip,
   CtaSection,
   LimitsSection,
   SiteFooter,
@@ -18,7 +17,6 @@ export default function Page() {
       <SiteNav />
       <main>
         <AuditSection />
-        <CriteriaStrip />
         <ContrastSection />
         <ShadesSection />
         <ScaleSection />

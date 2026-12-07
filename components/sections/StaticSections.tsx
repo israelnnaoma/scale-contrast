@@ -1,5 +1,4 @@
 import Logo from "@/components/Logo";
-import { SUCCESS_CRITERIA } from "@/lib/wcag";
 
 const REPO_URL = "https://github.com/israelnnaoma/scale-contrast";
 
@@ -29,28 +28,6 @@ export function SiteNav() {
         </div>
       </div>
     </header>
-  );
-}
-
-export function CriteriaStrip() {
-  return (
-    <section className="wrap strip" aria-labelledby="stripH">
-      <div className="strip-in">
-        <p className="label" id="stripH">
-          Success criteria the audit maps to
-        </p>
-        <div className="chips-sc">
-          {Object.entries(SUCCESS_CRITERIA)
-            .filter(([sc]) => sc !== "2.1.3")
-            .map(([sc, info]) => (
-              <span key={sc}>
-                {sc}
-                <small>{info.name}</small>
-              </span>
-            ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -106,11 +83,15 @@ export function CtaSection() {
 
 export function SiteFooter() {
   return (
-    <div className="wrap">
-      <footer className="credit">
-        <span>Built by Israel with Claude.</span>
-        <a href="https://israelnnaoma.com">israelnnaoma.com</a>
-      </footer>
-    </div>
+    <footer className="site-foot">
+      <div className="wrap">
+        <a className="foot-logo" href="#audit" aria-label="UI Farm, back to top">
+          <Logo className="foot-mark" />
+        </a>
+        <p className="foot-credit">
+          Built by <a href="https://israelnnaoma.com">Israel Nnaoma</a>
+        </p>
+      </div>
+    </footer>
   );
 }

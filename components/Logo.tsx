@@ -1,10 +1,11 @@
 /* UI Farm logo (uifarm.svg from Israel's design folder).
    Fills use currentColor so the logo follows the text color of wherever it sits. */
-export default function Logo({ height = 32 }: { height?: number }) {
+export default function Logo({ height = 32, className }: { height?: number; className?: string }) {
   return (
     <svg
-      height={height}
-      width={(height * 239) / 70}
+      className={className}
+      height={className ? undefined : height}
+      width={className ? undefined : (height * 239) / 70}
       viewBox="0 0 239 70"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
