@@ -73,8 +73,7 @@ export function LimitsSection() {
           <span className="n">02</span>
           <h3>Runs in your browser</h3>
           <p>
-            Your address goes to Google PageSpeed Insights. There is no server of ours in between, and an optional API
-            key stays in your browser.
+            Your address goes straight to Google PageSpeed Insights. There is no server of ours in between.
           </p>
         </article>
         <article>

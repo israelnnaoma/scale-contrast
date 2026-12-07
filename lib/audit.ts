@@ -130,7 +130,7 @@ export async function runAudit(href: string, device: Device, apiKey: string, par
     if (!res.ok) {
       let message = json.error?.message ?? `Google returned status ${res.status}.`;
       if (res.status === 429 || /quota/i.test(message)) {
-        message = "The shared Google quota is used up right now. Add your own API key under Advanced, or try again in a minute.";
+        message = "Google's free audit quota is used up right now. Try again in a minute.";
       }
       throw new AuditError(message.slice(0, 260));
     }

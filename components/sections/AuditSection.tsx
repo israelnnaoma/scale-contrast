@@ -7,7 +7,9 @@ import type { AuditReport, Device } from "@/types/audit";
 import { useWorkbench } from "@/components/providers";
 import AuditResults from "@/components/sections/AuditResults";
 
-const KEY_STORAGE = "sc-psi-key";
+/* Optional site-owned PageSpeed Insights key, set at build time (NEXT_PUBLIC_PSI_KEY).
+   Restrict it to this site's address in Google Cloud. Without it, Google's shared quota is used. */
+const SITE_KEY = process.env.NEXT_PUBLIC_PSI_KEY ?? "";
 const SWATCHES = ["#111114", "#4B5563", "#6B7280", "#8A93A6", "#B4BBC8"];
 const WHITE: RGB = [255, 255, 255];
 
@@ -19,24 +21,12 @@ export default function AuditSection() {
   const { applyColors } = useWorkbench();
   const [url, setUrl] = useState("");
   const [device, setDevice] = useState<Device>("desktop");
-  const [apiKey, setApiKey] = useState("");
   const [running, setRunning] = useState(false);
   const [status, setStatus] = useState({
     message: "Paste a public web address and press Run audit. It takes 10 to 30 seconds.",
     error: false,
   });
   const [report, setReport] = useState<AuditReport | null>(null);
-
-  /* Read the saved key when the panel opens, in an event handler so the first render matches the server. */
-  function loadSavedKey() {
-    if (apiKey) return;
-    try {
-      const saved = localStorage.getItem(KEY_STORAGE);
-      if (saved) setApiKey(saved);
-    } catch {
-      /* storage can be unavailable; the key just is not remembered */
-    }
-  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -46,16 +36,10 @@ export default function AuditSection() {
       setStatus({ message: "That does not look like a public web address. Try https://example.com", error: true });
       return;
     }
-    const key = apiKey.trim();
-    try {
-      if (key) localStorage.setItem(KEY_STORAGE, key);
-    } catch {
-      /* ignore */
-    }
     setRunning(true);
     setStatus({ message: `Auditing ${href}. This takes 10 to 30 seconds.`, error: false });
     try {
-      const result = await runAudit(href, device, key);
+      const result = await runAudit(href, device, SITE_KEY);
       setReport(result);
       setStatus({ message: "Done. Results come from a Google-run Lighthouse test of the live page.", error: false });
     } catch (err) {
@@ -113,25 +97,6 @@ export default function AuditSection() {
               {running ? "Auditing" : "Run audit"}
             </button>
           </form>
-          <details className="adv" onToggle={loadSavedKey}>
-            <summary>Use your own Google API key</summary>
-            <div className="field">
-              <label htmlFor="auditKey">PageSpeed Insights API key</label>
-              <input
-                className="txt mono"
-                id="auditKey"
-                type="password"
-                autoComplete="off"
-                spellCheck={false}
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-              />
-              <p className="note">
-                Optional. Without a key, Google&apos;s shared quota can run out. The key stays in this browser and is sent
-                only to Google.
-              </p>
-            </div>
-          </details>
           <div className={`status${status.error ? " err" : ""}`} role="status" aria-live="polite">
             {status.message}
           </div>
