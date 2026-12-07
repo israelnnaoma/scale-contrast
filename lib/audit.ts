@@ -10,6 +10,9 @@ import type {
 import { AXE_RULES, SUCCESS_CRITERIA } from "@/lib/wcag";
 
 const PSI_ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
+/* When set at build time, audits go through the ui farm Worker (worker/index.js), which holds the
+   PageSpeed key as a secret. Without it, the browser calls Google directly with the shared quota. */
+const AUDIT_ENDPOINT = process.env.NEXT_PUBLIC_AUDIT_ENDPOINT ?? "";
 const TIMEOUT_MS = 110_000;
 const MAX_ELEMENTS = 5;
 
@@ -115,22 +118,24 @@ export function buildReport(json: PsiResponse, asked: string): AuditReport {
   };
 }
 
-/** Runs the audit in the browser through the PageSpeed Insights API (accessibility category). */
-export async function runAudit(href: string, device: Device, apiKey: string, parentSignal?: AbortSignal): Promise<AuditReport> {
-  const params = new URLSearchParams({ url: href, category: "ACCESSIBILITY", strategy: device, locale: "en" });
-  if (apiKey) params.set("key", apiKey);
+/** Runs the audit through the ui farm Worker when configured, otherwise straight against PageSpeed Insights. */
+export async function runAudit(href: string, device: Device, parentSignal?: AbortSignal): Promise<AuditReport> {
+  const params = AUDIT_ENDPOINT
+    ? new URLSearchParams({ url: href, strategy: device })
+    : new URLSearchParams({ url: href, category: "ACCESSIBILITY", strategy: device, locale: "en" });
+  const endpoint = AUDIT_ENDPOINT || PSI_ENDPOINT;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   parentSignal?.addEventListener("abort", () => controller.abort());
 
   try {
-    const res = await fetch(`${PSI_ENDPOINT}?${params.toString()}`, { signal: controller.signal });
+    const res = await fetch(`${endpoint}?${params.toString()}`, { signal: controller.signal });
     const json = (await res.json().catch(() => ({}))) as PsiResponse;
     if (!res.ok) {
       let message = json.error?.message ?? `Google returned status ${res.status}.`;
       if (res.status === 429 || /quota/i.test(message)) {
-        message = "Google's free audit quota is used up right now. Try again in a minute.";
+        message = "The audit quota is used up right now. Try again in a minute.";
       }
       throw new AuditError(message.slice(0, 260));
     }

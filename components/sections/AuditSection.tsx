@@ -7,9 +7,6 @@ import type { AuditReport, Device } from "@/types/audit";
 import { useWorkbench } from "@/components/providers";
 import AuditResults from "@/components/sections/AuditResults";
 
-/* Optional site-owned PageSpeed Insights key, set at build time (NEXT_PUBLIC_PSI_KEY).
-   Restrict it to this site's address in Google Cloud. Without it, Google's shared quota is used. */
-const SITE_KEY = process.env.NEXT_PUBLIC_PSI_KEY ?? "";
 const SWATCHES = ["#111114", "#4B5563", "#6B7280", "#8A93A6", "#B4BBC8"];
 const WHITE: RGB = [255, 255, 255];
 
@@ -39,7 +36,7 @@ export default function AuditSection() {
     setRunning(true);
     setStatus({ message: `Auditing ${href}. This takes 10 to 30 seconds.`, error: false });
     try {
-      const result = await runAudit(href, device, SITE_KEY);
+      const result = await runAudit(href, device);
       setReport(result);
       setStatus({ message: "Done. Results come from a Google-run Lighthouse test of the live page.", error: false });
     } catch (err) {

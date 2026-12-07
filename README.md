@@ -27,7 +27,7 @@ Large text means at least 18pt (24px), or 14pt (about 18.66px) bold. Ratios are 
 ## About the page audit
 
 - It calls the PageSpeed Insights API from your browser. The address you enter is sent to Google, which loads the page and runs Lighthouse, so the page must be public. Localhost and pages behind a login will not work.
-- The API works without a key, but Google's shared quota can run out. To use your own key, set `NEXT_PUBLIC_PSI_KEY` when building and restrict the key to this site's address in Google Cloud.
+- Audits go through a small Cloudflare Worker (`worker/index.js`) that holds the PageSpeed Insights key as a secret, so the key never reaches the browser or this repository. The Worker only answers requests from the live site and reuses a page's result for an hour. Its address is set at build time with `NEXT_PUBLIC_AUDIT_ENDPOINT`.
 - The mapping from each check to WCAG criteria comes from the [axe-core rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md). Checks that axe tags as best practice, with no WCAG criterion, are listed separately.
 - Automated testing covers only part of WCAG. A clean result does not mean a page conforms. Caption quality, keyboard order and meaningful alt text still need a person.
 - Browsers block this call in some sandboxed previews, so use the GitHub Pages version.
