@@ -1,14 +1,15 @@
-# Scale and Contrast
+# ui farm
 
-A small single-page tool for interface designers. Pick a type scale, check a color pair against WCAG, and see both on a 1440px page.
+A small web app for interface designers: find the WCAG criteria a page fails, fix color contrast, build a shade ramp from one color, set a type scale, and see it on a 1440px page.
 
-**Live:** https://israelnnaoma.github.io/scale-contrast/
+**Live:** [israelnnaoma.github.io/scale-contrast](https://israelnnaoma.github.io/scale-contrast/)
 
 ## What it does
 
 - **Page audit:** paste a public web address and it runs the page through Google's PageSpeed Insights API with the accessibility category. Failing checks are grouped by the WCAG success criterion they belong to, with the failing elements listed. Color contrast failures have a button that opens the exact colors in the contrast checker.
 - **Type scale:** choose a base size (12 to 24px), a ratio (minor second to golden ratio) and a typeface. It shows nine steps from `xs` to `5xl` with px and rem values, and gives you the CSS variables to copy.
 - **Contrast checker:** enter a text color and a background. It reports the WCAG contrast ratio, five pass or fail checks, and the nearest passing text color for AA and AAA, which you can apply with one click.
+- **Color shades:** give it one color and get eleven shades from 50 (lightest) to 950 (darkest), spaced evenly in OKLCH. Copy a hex, the hex list, CSS variables, or "Copy for Figma", which pastes into Figma as named swatches.
 - **1440px proof:** a mock page at 1440px wide that updates live with your scale and colors, scaled to fit your screen.
 
 ## WCAG thresholds used

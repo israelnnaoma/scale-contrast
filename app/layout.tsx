@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Scale and Contrast",
+  title: "ui farm",
   description:
     "Paste a web address to see which WCAG criteria it fails. Then fix color contrast, set a type scale and check both on a 1440px page.",
 };

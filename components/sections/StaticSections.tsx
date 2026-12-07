@@ -9,7 +9,7 @@ export function SiteNav() {
   return (
     <header className="nav">
       <div className="wrap nav-in">
-        <a className="logo" href="#audit" aria-label="UI Farm, Scale and Contrast home">
+        <a className="logo" href="#audit" aria-label="ui farm, home">
           <Logo height={30} />
         </a>
         <nav className="nav-links" aria-label="Sections">
