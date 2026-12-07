@@ -75,7 +75,11 @@ export default function AuditSection() {
     <>
       <section className="hero" id="audit" aria-labelledby="heroH">
         <div className="wrap">
-          <p className="kicker">Free · WCAG 2.2 · No sign-up</p>
+          <p className="kicker">
+            <span className="kicker-badge">Free</span>
+            <span className="kicker-sep" aria-hidden="true" />
+            <span>WCAG 2.2 · No sign-up</span>
+          </p>
           <h1 id="heroH">
             Find the WCAG criteria <em>your page</em> fails.
           </h1>
