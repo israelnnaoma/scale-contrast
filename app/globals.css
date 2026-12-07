@@ -276,7 +276,7 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
    so the stepped outline turns orange and thickens instead.
    ============================================================ */
 :root{--px-line:#6B6B75;--px-fill:var(--paper);--px:4px}
-.px,.btn,select,.txt,.cmd,.colorline input[type=color]{
+.px,.btn,select,.txt,.cmd,.colorline input[type=color],.kicker,.kicker-badge{
   --pl:var(--px-line);--pf:var(--px-fill);
   border:0!important;border-radius:0!important;
   clip-path:polygon(var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)),0 var(--px),var(--px) var(--px));
@@ -326,3 +326,6 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px!important;
 /* Focus: thicker orange outline inside the shape */
 .btn:focus-visible,select:focus-visible,.txt:focus,.colorline input[type=color]:focus-visible,.cmd:focus-within{outline:0;--pl:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .btn.solid:focus-visible,.btn.light:focus-visible{--pl:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* Eyebrow pill in the same pixel style: white pill, orange badge */
+.kicker{--pf:#FFFFFF;--pl:#D4D4D8;padding:5px 20px 5px 5px}
+.kicker-badge{--pf:var(--accent);--pl:var(--accent);--px:3px}
