@@ -302,3 +302,13 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 .foot-credit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .foot-credit a:hover{text-decoration-color:var(--accent)}
 @media (max-width:600px){.site-foot{margin-top:80px;padding:40px 0 32px}.foot-credit{margin-top:20px}}
+/* ASCII artwork (components/AsciiField.tsx) */
+.ascii{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.cta-in{position:relative;overflow:hidden;isolation:isolate}
+.cta-in>*:not(.ascii){position:relative;z-index:1}
+/* Fade the glyphs out behind the heading and buttons so the text keeps full contrast */
+.ascii-field{-webkit-mask-image:radial-gradient(ellipse 40% 48% at 50% 50%,transparent 0,transparent 50%,#000 100%);mask-image:radial-gradient(ellipse 40% 48% at 50% 50%,transparent 0,transparent 50%,#000 100%)}
+.site-foot{padding-bottom:0}
+.foot-terrain{position:relative;height:340px;margin-top:24px}
+.ascii-terrain{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%);mask-image:linear-gradient(to bottom,transparent,#000 18%)}
+@media (max-width:600px){.foot-terrain{height:220px;margin-top:20px}.ascii-field{-webkit-mask-image:radial-gradient(ellipse 70% 45% at 50% 50%,transparent 0,transparent 60%,#000 100%);mask-image:radial-gradient(ellipse 70% 45% at 50% 50%,transparent 0,transparent 60%,#000 100%)}}

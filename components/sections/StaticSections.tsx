@@ -1,4 +1,5 @@
 import Logo from "@/components/Logo";
+import AsciiField from "@/components/AsciiField";
 
 const REPO_URL = "https://github.com/israelnnaoma/scale-contrast";
 
@@ -67,6 +68,7 @@ export function CtaSection() {
   return (
     <section className="wrap cta" aria-labelledby="ctaH">
       <div className="cta-in">
+        <AsciiField variant="field" />
         <h2 id="ctaH">Check a page now.</h2>
         <div className="cta-btns">
           <a className="btn solid" style={linkButton} href="#audit">
@@ -91,6 +93,9 @@ export function SiteFooter() {
         <p className="foot-credit">
           Built by <a href="https://israelnnaoma.com">Israel Nnaoma</a>
         </p>
+      </div>
+      <div className="foot-terrain">
+        <AsciiField variant="terrain" />
       </div>
     </footer>
   );
