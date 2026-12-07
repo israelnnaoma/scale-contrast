@@ -49,7 +49,7 @@ export default function ProofSection() {
   return (
     <section className="wrap split proof" id="proof" style={{ display: "block" }}>
       <div className="side" style={{ position: "static", maxWidth: 640 }}>
-        <p className="label">03 / 1440px proof</p>
+        <p className="label">04 / 1440px proof</p>
         <h2>See it on a real page width.</h2>
         <p>Your scale and your colors, applied to a 1440px page and scaled to fit your screen.</p>
       </div>

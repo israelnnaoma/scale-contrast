@@ -40,7 +40,7 @@ export default function ScaleSection() {
   return (
     <section className="wrap split" id="scale">
       <div className="side">
-        <p className="label">02 / Type scale</p>
+        <p className="label">03 / Type scale</p>
         <h2>A type scale you can paste.</h2>
         <p>Choose a base size and ratio. Copy nine steps as CSS variables, each with a line height.</p>
       </div>

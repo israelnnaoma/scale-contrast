@@ -241,3 +241,26 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 footer.credit{padding:40px 0 48px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 footer.credit a{color:var(--ink);text-underline-offset:3px}
 .audit-out .tag,.audit-out .sub{color:var(--muted)}
+/* ============================================================
+   Color shades (full-width section, like the 1440px preview)
+   ============================================================ */
+.split.wide{grid-template-columns:1fr;gap:36px}
+.split.wide .side{position:static;max-width:640px}
+.split.wide .side p{max-width:none}
+.shades-card{gap:24px}
+.shades-controls{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:16px;align-items:end}
+.shades-actions{display:flex;flex-wrap:wrap;gap:8px}
+.shades-actions .btn{min-height:44px}
+.ramp{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));margin:0;padding:0;list-style:none;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.shade{display:grid;align-content:end;gap:4px;width:100%;height:168px;padding:12px 10px;border:0;border-radius:0;color:#fff;text-align:left;cursor:copy;transition:transform .15s}
+.shade.is-light{color:#000}
+.shade:hover{transform:translateY(-4px)}
+.shade:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.shade.is-base{box-shadow:inset 0 0 0 3px currentColor}
+.shade-step{font-size:15px;font-weight:700}
+.shade-step i{font-style:normal;font-weight:500}
+.shade-hex{font-family:var(--mono);font-size:12px}
+.shade-ratio{font-size:11.5px;opacity:.85}
+@media (max-width:1100px){.shades-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shades-actions{grid-column:1/-1}.ramp{grid-template-columns:repeat(6,minmax(0,1fr))}.shade{height:120px}}
+@media (max-width:480px){.shades-controls{grid-template-columns:minmax(0,1fr)}.ramp{grid-template-columns:minmax(0,1fr)}.shade{height:56px;grid-template-columns:1fr auto;align-content:center}.shade-ratio{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.shade{transition:none}.shade:hover{transform:none}}

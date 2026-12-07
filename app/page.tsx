@@ -1,6 +1,7 @@
 import { Providers } from "@/components/providers";
 import AuditSection from "@/components/sections/AuditSection";
 import ContrastSection from "@/components/sections/ContrastSection";
+import ShadesSection from "@/components/sections/ShadesSection";
 import ScaleSection from "@/components/sections/ScaleSection";
 import ProofSection from "@/components/sections/ProofSection";
 import {
@@ -19,6 +20,7 @@ export default function Page() {
         <AuditSection />
         <CriteriaStrip />
         <ContrastSection />
+        <ShadesSection />
         <ScaleSection />
         <ProofSection />
         <LimitsSection />

@@ -15,6 +15,7 @@ export function SiteNav() {
         <nav className="nav-links" aria-label="Sections">
           <a href="#audit">Audit</a>
           <a href="#contrast">Contrast</a>
+          <a href="#shades">Shades</a>
           <a href="#scale">Type scale</a>
           <a href="#proof">1440px proof</a>
         </nav>
