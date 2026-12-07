@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import { SUCCESS_CRITERIA } from "@/lib/wcag";
 
 const REPO_URL = "https://github.com/israelnnaoma/scale-contrast";
@@ -8,9 +9,8 @@ export function SiteNav() {
   return (
     <header className="nav">
       <div className="wrap nav-in">
-        <a className="logo" href="#audit" aria-label="Scale and Contrast, home">
-          <i>Aa</i>
-          <span>Scale &amp; Contrast</span>
+        <a className="logo" href="#audit" aria-label="UI Farm, Scale and Contrast home">
+          <Logo height={30} />
         </a>
         <nav className="nav-links" aria-label="Sections">
           <a href="#audit">Audit</a>

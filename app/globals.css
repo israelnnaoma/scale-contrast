@@ -30,7 +30,8 @@
    Display serif for headlines, mono for labels, coral accent used for actions only. */
 :root{
   --paper:#09090B;--surface:#121215;--ink:#F4F4F5;--muted:#A3A3AB;--line:#2A2A30;
-  --accent:#FFFFFF;--on-accent:#09090B;--good:#52D39A;--bad:#FF8A80;
+  --accent:#8FB7EA; /* Shopify Supply blue, oklch(0.77 0.085 254.4). Dark text on it: 9.60:1. White text fails. */
+  --on-accent:#09090B;--good:#52D39A;--bad:#FF8A80;
   --display:"EB Garamond",Georgia,serif;--body:"42dot Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
@@ -159,12 +160,12 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 /* Eyebrow pill above the hero headline: white pill, orange "Free" badge, thin divider.
    The badge uses #C2410C so white text passes AA (5.18:1). */
 .kicker{display:inline-flex;align-items:center;gap:14px;height:44px;margin:0;padding:5px 20px 5px 5px;border:2px solid #E6E6E6;border-radius:999px;background:#FFFFFF;color:#555555;font-family:var(--body);font-size:15px;font-weight:400;line-height:1;letter-spacing:0;text-transform:none}
-.kicker-badge{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#C2410C;color:#FFFFFF;font-weight:500}
+.kicker-badge{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600}
 .kicker-sep{width:1px;height:20px;background:#DADADA}
 /* ---- nav ---- */
 .nav{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:24px;line-height:1}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--ink);line-height:0}
 .logo i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:12px;font-weight:500}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-family:var(--mono);font-size:14px;letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 0}
@@ -172,8 +173,8 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 .nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:8px}
 @media (max-width:860px){.nav-links{display:none}.nav-in{grid-template-columns:1fr auto}}
 @media (max-width:520px){.nav-cta .ghost{display:none}}
-.btn.light{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.light:hover{background:#fff}
+.btn.light{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.light:hover{background:#A9C8F0}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--muted)}
 .btn.small.light,.btn.small.ghost{min-height:36px}

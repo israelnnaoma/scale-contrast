@@ -29,7 +29,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 export default function ShadesSection() {
-  const [color, setColor] = useState("#034F46");
+  const [color, setColor] = useState("#8FB7EA");
   const [draft, setDraft] = useState<string | null>(null);
   const [name, setName] = useState("brand");
   const [flash, setFlash] = useState<string | null>(null);
