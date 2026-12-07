@@ -6,6 +6,7 @@ A small single-page tool for interface designers. Pick a type scale, check a col
 
 ## What it does
 
+- **Page audit:** paste a public web address and it runs the page through Google's PageSpeed Insights API with the accessibility category. Failing checks are grouped by the WCAG success criterion they belong to, with the failing elements listed. Color contrast failures have a button that opens the exact colors in the contrast checker.
 - **Type scale:** choose a base size (12 to 24px), a ratio (minor second to golden ratio) and a typeface. It shows nine steps from `xs` to `5xl` with px and rem values, and gives you the CSS variables to copy.
 - **Contrast checker:** enter a text color and a background. It reports the WCAG contrast ratio, five pass or fail checks, and the nearest passing text color for AA and AAA, which you can apply with one click.
 - **1440px proof:** a mock page at 1440px wide that updates live with your scale and colors, scaled to fit your screen.
@@ -21,6 +22,14 @@ A small single-page tool for interface designers. Pick a type scale, check a col
 | UI components and graphics, AA | 3:1 | [1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
 
 Large text means at least 18pt (24px), or 14pt (about 18.66px) bold. Ratios are not rounded when checked, so 4.499:1 fails the 4.5:1 threshold, as WCAG requires. The displayed ratio is truncated, not rounded, for the same reason.
+
+## About the page audit
+
+- It calls the PageSpeed Insights API from your browser. The address you enter is sent to Google, which loads the page and runs Lighthouse, so the page must be public. Localhost and pages behind a login will not work.
+- The API works without a key, but Google's shared quota can run out. Under "Advanced" you can paste your own key. It is stored only in your browser and sent only to Google.
+- The mapping from each check to WCAG criteria comes from the [axe-core rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md). Checks that axe tags as best practice, with no WCAG criterion, are listed separately.
+- Automated testing covers only part of WCAG. A clean result does not mean a page conforms. Caption quality, keyboard order and meaningful alt text still need a person.
+- Browsers block this call in some sandboxed previews, so use the GitHub Pages version.
 
 ## Run it
 

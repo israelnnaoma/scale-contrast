@@ -47,9 +47,9 @@ h1.title .amp{color:var(--accent)}
 </style>
 <div class="wrap">
   <header class="top">
-    <p class="kicker">Two small tools for interface work</p>
+    <p class="kicker">Three small tools for interface work</p>
     <h1 class="title">Scale <span class="amp">&amp;</span> Contrast</h1>
-    <p class="lead">Pick a base size and ratio, check a color pair against WCAG, then see both on a 1440px page. Copy the CSS when it looks right.</p>
+    <p class="lead">Paste a web address to see which WCAG criteria it fails. Then pick a type scale, check a color pair against WCAG, and see both on a 1440px page.</p>
   </header>
 </div>
 
@@ -74,6 +74,52 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 </style>
 <main class="wrap">
+
+<style>
+.audit{margin-bottom:20px}
+.audit-form{display:grid;grid-template-columns:1fr 160px auto;gap:12px;align-items:end}
+@media (max-width:700px){.audit-form{grid-template-columns:1fr}}
+.adv summary{cursor:pointer;font-size:14px;font-weight:600;min-height:32px;display:flex;align-items:center}
+.adv .field{margin-top:8px;max-width:520px}
+.note{font-size:13px;color:var(--muted)}
+.status{font-size:14px;color:var(--muted);min-height:1.5em}
+.status.err{color:var(--bad);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:2px;align-content:start}
+.tile b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+.callout{border-left:3px solid var(--accent);padding:10px 14px;background:var(--paper);border-radius:0 8px 8px 0;font-size:14px}
+.crit-list{display:grid;gap:12px}
+.crit{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;min-width:0}
+.crit h3{font-size:17px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.crit .num{font-family:var(--mono);font-weight:500}
+.lvl{font-family:var(--mono);font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.fa summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0}
+.fa .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.els{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px}
+.els li{display:grid;gap:4px;font-size:13px;padding:8px 10px;background:var(--paper);border-radius:8px;min-width:0}
+.els code{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.els .sel{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.els .more{color:var(--muted)}
+.els .btn{justify-self:start}
+.sub{font-size:14px;font-weight:600;margin-top:4px}
+.plain{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+</style>
+<section class="card audit" aria-labelledby="auditH">
+  <div class="card-head"><h2 id="auditH">Page audit</h2><span class="tag">Axe rules run through Google PageSpeed Insights</span></div>
+  <form class="audit-form" id="auditForm" novalidate>
+    <div class="field"><label for="auditUrl">Web address</label><input class="txt" id="auditUrl" type="text" inputmode="url" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div class="field"><label for="auditDevice">Device</label><select id="auditDevice"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></div>
+    <button class="btn solid" id="auditGo" type="submit">Run audit</button>
+  </form>
+  <details class="adv">
+    <summary>Advanced: use your own Google API key</summary>
+    <div class="field"><label for="auditKey">PageSpeed Insights API key</label><input class="txt mono" id="auditKey" type="password" autocomplete="off" spellcheck="false"><p class="note">Optional. Without a key, Google's shared quota can run out. The key stays in this browser and is sent only to Google.</p></div>
+  </details>
+  <div id="auditStatus" class="status" role="status" aria-live="polite">Paste a public web address and press Run audit. It takes 10 to 30 seconds.</div>
+  <div id="auditOut" class="audit-out"></div>
+</section>
+
 <div class="tools">
 
   <section class="card" aria-labelledby="scaleH">
@@ -391,6 +437,137 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
   if('ResizeObserver' in window){new ResizeObserver(fit).observe($('frameWrap'))}
   else window.addEventListener('resize',fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderProof()});
+
+  /* ---------- page audit ---------- */
+  /* Rule id to WCAG success criteria. Source: axe-core rule-descriptions.md (wcag tags). An empty list means best practice only. */
+  var AXE = {
+    'accesskeys':[],'aria-allowed-attr':['4.1.2'],'aria-allowed-role':[],'aria-command-name':['4.1.2'],'aria-dialog-name':[],
+    'aria-hidden-body':['1.3.1','4.1.2'],'aria-hidden-focus':['4.1.2'],'aria-input-field-name':['4.1.2'],'aria-meter-name':['1.1.1'],
+    'aria-progressbar-name':['1.1.1'],'aria-required-attr':['4.1.2'],'aria-required-children':['1.3.1'],'aria-required-parent':['1.3.1'],
+    'aria-roles':['4.1.2'],'aria-text':[],'aria-toggle-field-name':['4.1.2'],'aria-tooltip-name':['4.1.2'],'aria-treeitem-name':[],
+    'aria-valid-attr-value':['4.1.2'],'aria-valid-attr':['4.1.2'],'aria-conditional-attr':['4.1.2'],'aria-deprecated-role':['4.1.2'],
+    'aria-prohibited-attr':['4.1.2'],'button-name':['4.1.2'],'bypass':['2.4.1'],'color-contrast':['1.4.3'],'definition-list':['1.3.1'],
+    'dlitem':['1.3.1'],'document-title':['2.4.2'],'duplicate-id-aria':['4.1.2'],'form-field-multiple-labels':['3.3.2'],'frame-title':['4.1.2'],
+    'frame-focusable-content':['2.1.1'],'heading-order':[],'html-has-lang':['3.1.1'],'html-lang-valid':['3.1.1'],'html-xml-lang-mismatch':['3.1.1'],
+    'image-alt':['1.1.1'],'image-redundant-alt':[],'input-button-name':['4.1.2'],'input-image-alt':['1.1.1','4.1.2'],'label':['4.1.2'],
+    'label-title-only':[],'landmark-one-main':[],'link-in-text-block':['1.4.1'],'link-name':['2.4.4','4.1.2'],'list':['1.3.1'],'listitem':['1.3.1'],
+    'meta-refresh':['2.2.1'],'meta-viewport':['1.4.4'],'nested-interactive':['4.1.2'],'object-alt':['1.1.1'],'page-has-heading-one':[],
+    'empty-heading':[],'region':[],'scrollable-region-focusable':['2.1.1','2.1.3'],'select-name':['4.1.2'],'skip-link':[],'tabindex':[],
+    'table-duplicate-name':[],'table-fake-caption':['1.3.1'],'target-size':['2.5.8'],'td-has-header':['1.3.1'],'td-headers-attr':['1.3.1'],
+    'th-has-data-cells':['1.3.1'],'valid-lang':['3.1.2'],'video-caption':['1.2.2']
+  };
+  var SC = {
+    '1.1.1':['Non-text Content','A'],'1.2.2':['Captions (Prerecorded)','A'],'1.3.1':['Info and Relationships','A'],'1.4.1':['Use of Color','A'],
+    '1.4.3':['Contrast (Minimum)','AA'],'1.4.4':['Resize Text','AA'],'2.1.1':['Keyboard','A'],'2.1.3':['Keyboard (No Exception)','AAA'],
+    '2.2.1':['Timing Adjustable','A'],'2.4.1':['Bypass Blocks','A'],'2.4.2':['Page Titled','A'],'2.4.4':['Link Purpose (In Context)','A'],
+    '2.5.8':['Target Size (Minimum)','AA'],'3.1.1':['Language of Page','A'],'3.1.2':['Language of Parts','AA'],'3.3.2':['Labels or Instructions','A'],
+    '4.1.2':['Name, Role, Value','A']
+  };
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function setStatus(msg,isErr){var el=$('auditStatus');el.textContent=msg;el.className='status'+(isErr?' err':'')}
+  function normUrl(raw){
+    raw=String(raw).trim();
+    if(!raw)return null;
+    if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
+    try{var u=new URL(raw);if(!/^https?:$/.test(u.protocol)||u.hostname.indexOf('.')<0)return null;return u.href}catch(e){return null}
+  }
+  function elItem(it,auditId){
+    var n=it&&it.node;if(!n)return '';
+    var expl=String(n.explanation||'').replace(/\s+/g,' ').trim();
+    var html='<li><code>'+esc(n.snippet||n.nodeLabel||n.selector||'')+'</code>';
+    if(n.selector)html+='<span class="sel">'+esc(n.selector)+'</span>';
+    if(expl)html+='<span>'+esc(expl.slice(0,280))+'</span>';
+    if(auditId==='color-contrast'){
+      var m=/foreground color:\s*(#[0-9a-f]{6}).*?background color:\s*(#[0-9a-f]{6})/i.exec(expl);
+      if(m)html+='<button class="btn small" type="button" data-fg="'+esc(m[1])+'" data-bg="'+esc(m[2])+'">Open these colors in the contrast checker</button>';
+    }
+    return html+'</li>';
+  }
+  function auditBlock(a){
+    var items=(a.details&&a.details.items)||[];
+    var shown=items.slice(0,5).map(function(it){return elItem(it,a.id)}).join('');
+    var more=items.length>5?'<li class="more">and '+(items.length-5)+' more</li>':'';
+    var cnt=items.length?items.length+(items.length===1?' element':' elements'):'page level';
+    return '<details class="fa"><summary><span>'+esc(a.title)+'</span><span class="cnt">'+cnt+'</span></summary><ul class="els">'+shown+more+'</ul></details>';
+  }
+  function renderAudit(j,asked){
+    var lh=j&&j.lighthouseResult;
+    if(!lh||!lh.audits)throw new Error('The response had no accessibility results.');
+    var cat=lh.categories&&lh.categories.accessibility;
+    var refs=(cat&&cat.auditRefs)||[];
+    var fails=[],manual=[],passed=0;
+    refs.forEach(function(ref){
+      var a=lh.audits[ref.id];if(!a)return;
+      if(a.scoreDisplayMode==='manual'){manual.push(a);return}
+      if(a.scoreDisplayMode==='notApplicable'||a.scoreDisplayMode==='informative'||a.score==null)return;
+      if(a.score>=1)passed++;else fails.push(a);
+    });
+    var byCrit={},bp=[],other=[];
+    fails.forEach(function(a){
+      var m=AXE[a.id];
+      if(m===undefined){other.push(a);return}
+      if(!m.length){bp.push(a);return}
+      m.forEach(function(sc){(byCrit[sc]=byCrit[sc]||[]).push(a)});
+    });
+    var crits=Object.keys(byCrit).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})});
+    var score=cat&&cat.score!=null?Math.round(cat.score*100):null;
+    var band=score==null?'':score>=90?'Good':score>=50?'Needs work':'Poor';
+    var shownUrl=lh.finalDisplayedUrl||lh.finalUrl||asked;
+    var html='<p class="tag">Audited '+esc(shownUrl)+'</p>';
+    html+='<div class="tiles">'+
+      '<div class="tile"><b>'+(score==null?'n/a':score)+'</b><span>Lighthouse accessibility score'+(band?', '+band:'')+'</span></div>'+
+      '<div class="tile"><b>'+crits.length+'</b><span>WCAG criteria with failures</span></div>'+
+      '<div class="tile"><b>'+fails.length+'</b><span>Failing checks</span></div>'+
+      '<div class="tile"><b>'+passed+'</b><span>Passing checks</span></div>'+
+      '<div class="tile"><b>'+manual.length+'</b><span>Manual checks left to you</span></div></div>';
+    if(crits.length){
+      html+='<h3 class="sub">WCAG criteria this page fails</h3><div class="crit-list">'+crits.map(function(sc){
+        var info=SC[sc]||['', ''];
+        return '<section class="crit"><h3><span class="num">'+esc(sc)+'</span><span>'+esc(info[0])+'</span>'+(info[1]?'<span class="lvl">Level '+esc(info[1])+'</span>':'')+'</h3>'+byCrit[sc].map(auditBlock).join('')+'</section>';
+      }).join('')+'</div>';
+    }else{
+      html+='<p class="callout">No automated failures mapped to a WCAG criterion were found.</p>';
+    }
+    if(bp.length)html+='<h3 class="sub">Best practice issues, no WCAG criterion attached</h3><div class="crit-list"><section class="crit">'+bp.map(auditBlock).join('')+'</section></div>';
+    if(other.length)html+='<h3 class="sub">Other failing checks, not mapped by this tool</h3><div class="crit-list"><section class="crit">'+other.map(auditBlock).join('')+'</section></div>';
+    html+='<p class="callout">Automated checks find only part of the WCAG problems. A clean result does not mean the page conforms. Things like caption quality, keyboard order and whether alt text is meaningful still need a person.</p>';
+    if(manual.length)html+='<details class="adv"><summary>Manual checks to do yourself ('+manual.length+')</summary><ul class="plain">'+manual.map(function(a){return '<li>'+esc(a.title)+'</li>'}).join('')+'</ul></details>';
+    $('auditOut').innerHTML=html;
+  }
+  function runAudit(){
+    var href=normUrl($('auditUrl').value);
+    $('auditOut').innerHTML='';
+    if(!href){setStatus('That does not look like a public web address. Try https://example.com',true);return}
+    var key=$('auditKey').value.trim();
+    try{if(key)localStorage.setItem('sc-psi-key',key)}catch(e){}
+    var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(href)+
+      '&category=ACCESSIBILITY&strategy='+encodeURIComponent($('auditDevice').value)+'&locale=en'+(key?'&key='+encodeURIComponent(key):'');
+    var btn=$('auditGo'),ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},110000);
+    btn.disabled=true;setStatus('Auditing '+href+'. This takes 10 to 30 seconds.',false);
+    fetch(api,{signal:ctrl.signal}).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}});
+    }).then(function(res){
+      if(!res.ok){
+        var msg=(res.j&&res.j.error&&res.j.error.message)||('Google returned status '+res.status+'.');
+        if(res.status===429||/quota/i.test(msg))msg='The shared Google quota is used up right now. Add your own API key under Advanced, or try again in a minute.';
+        throw new Error(msg.slice(0,260));
+      }
+      renderAudit(res.j,href);
+      setStatus('Done. Results come from a Google-run Lighthouse test of the live page.',false);
+    }).catch(function(err){
+      var m=err&&err.name==='AbortError'?'The audit took too long. Try again, or try a lighter page.':(err&&err.message&&err.message!=='Failed to fetch'?err.message:'Could not reach Google PageSpeed Insights. Check your connection, and note that some preview environments block outside requests.');
+      setStatus(m,true);
+    }).then(function(){clearTimeout(timer);btn.disabled=false});
+  }
+  $('auditForm').addEventListener('submit',function(e){e.preventDefault();runAudit()});
+  $('auditOut').addEventListener('click',function(e){
+    var b=e.target.closest('[data-fg]');
+    if(!b)return;
+    state.fg=b.getAttribute('data-fg').toUpperCase();state.bg=b.getAttribute('data-bg').toUpperCase();
+    renderContrast();renderProof();
+    var h=$('contrastH');if(h&&h.scrollIntoView)h.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  try{var saved=localStorage.getItem('sc-psi-key');if(saved)$('auditKey').value=saved}catch(e){}
 
   renderAll();
 })();
