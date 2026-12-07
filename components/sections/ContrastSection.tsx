@@ -88,8 +88,7 @@ export default function ContrastSection() {
         <p className="label">01 / Contrast</p>
         <h2>Fix a failing color pair in one tap.</h2>
         <p>
-          Enter a text color and a background. See the ratio, five WCAG checks, and the nearest passing color for AA
-          and AAA.
+          Enter two colors. Get the ratio, five WCAG checks and the nearest passing color.
         </p>
       </div>
       <div>

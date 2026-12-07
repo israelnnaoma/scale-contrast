@@ -59,27 +59,26 @@ export function LimitsSection() {
       <p className="label">Read this before you post a score</p>
       <h2 id="limH">Automated checks are a start.</h2>
       <p className="lead">
-        Missing alt text, low contrast and unlabeled buttons are easy for software to find. Whether alt text is
-        meaningful, captions are accurate or the keyboard order makes sense still needs a person. The audit lists the
-        manual checks Lighthouse flags, so you know what is left.
+        Software finds missing alt text, low contrast and unlabeled buttons. Useful alt text, accurate captions and
+        keyboard order still need a person, so the audit lists those checks too.
       </p>
       <div className="cap">
         <article>
           <span className="n">01</span>
           <h3>Mapped to WCAG</h3>
-          <p>Each failing check sits under the success criterion it belongs to, using the tags in axe-core&apos;s rule list.</p>
+          <p>Each failing check sits under its success criterion, using axe-core&apos;s tags.</p>
         </article>
         <article>
           <span className="n">02</span>
           <h3>Runs in your browser</h3>
           <p>
-            Your address goes straight to Google PageSpeed Insights. There is no server of ours in between.
+            Your address goes straight to Google PageSpeed Insights. No server in between.
           </p>
         </article>
         <article>
           <span className="n">03</span>
           <h3>Honest about limits</h3>
-          <p>A passing score is not a conformance claim. Best-practice issues are listed apart from WCAG criteria.</p>
+          <p>A passing score is not a conformance claim. Best practices are listed apart.</p>
         </article>
       </div>
     </section>
