@@ -6,15 +6,15 @@
 <title>Scale and Contrast</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Design plan: one dark world. Layout is a 1440px canvas: 1200px content column, 440px text column + 80px gap + 680px tool column.
+/* Design plan: light page like cohere.com at 1440px (40px side margins, 96/60/48px tight headlines), one dark product panel. Fonts: Space Grotesk and Inter, the fallbacks in Cohere's own stack. Layout is a 1440px canvas: 1200px content column, 440px text column + 80px gap + 680px tool column.
    Display serif for headlines, mono for labels, coral accent used for actions only. */
 :root{
-  --paper:#09090B;--surface:#121215;--ink:#F4F4F5;--muted:#A3A3AB;--line:#2A2A30;
-  --accent:#FF6A3D;--on-accent:#09090B;--good:#52D39A;--bad:#FF8A80;
-  --display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  color-scheme:dark;
+  --paper:#FFFFFF;--surface:#F6F6F3;--ink:#212121;--muted:#5B5B66;--line:#E2E2DD;
+  --accent:#D9391B;--on-accent:#FFFFFF;--good:#12714A;--bad:#B3261E;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -151,117 +151,133 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
 <style>
 /* ---- shared layout ---- */
 .wrap{max-width:1248px;margin:0 auto;padding:0 24px}
-.label{font-family:var(--mono);font-size:14px;line-height:1.2;letter-spacing:-.01em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.wide{max-width:1440px;margin:0 auto;padding:0 40px}
+@media (max-width:640px){.wide{padding:0 16px}}
+.label{font-family:var(--mono);font-size:13px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 /* ---- nav ---- */
-.nav{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-in{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:24px;line-height:1}
-.logo i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:12px;font-weight:500}
-.nav-links{display:flex;gap:28px}
-.nav-links a{font-family:var(--mono);font-size:14px;letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 0}
-.nav-links a:hover{color:var(--ink)}
-.nav-cta{display:flex;justify-content:flex-end;align-items:center;gap:8px}
-@media (max-width:860px){.nav-links{display:none}.nav-in{grid-template-columns:1fr auto}}
-@media (max-width:520px){.nav-cta .ghost{display:none}}
-.btn.light{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.light:hover{background:#fff}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-in{height:64px;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.logo i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#0B0B0C;color:#fff;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0}
+.nav-links{display:flex;gap:8px;flex:1}
+.nav-links a{font-size:16px;text-decoration:none;padding:4px 12px;border-radius:999px}
+.nav-links a:hover{background:var(--surface)}
+.nav-cta{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-cta a{display:inline-grid;place-items:center;text-decoration:none}
+@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:520px){.nav-cta .plain-link{display:none}}
+.plain-link{font-size:16px;padding:8px 12px}
+.btn{border-radius:999px}
+.btn.dark{background:#0B0B0C;border-color:#0B0B0C;color:#fff}
+.btn.dark:hover{background:#2A2A2E}
+.btn.light{background:#fff;border-color:#fff;color:#0B0B0C}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--muted)}
-.btn.small.light,.btn.small.ghost{min-height:36px}
 /* ---- hero ---- */
-.hero{position:relative;overflow:hidden;padding:96px 0 72px;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 0%,rgba(255,106,61,.2),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 100%,24px 24px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
-.hero>*{position:relative}
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.02em;max-width:860px;margin:20px auto 0}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .sub{font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--muted);max-width:620px;margin:24px auto 0}
-.cmd{max-width:750px;margin:40px auto 0;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);text-align:left}
+.hero{padding:72px 0 0;text-align:center}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,6.667vw,96px);line-height:1;letter-spacing:-.02em;max-width:1128px;margin:20px auto 0;color:var(--ink)}
+.hero .sub{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--muted);max-width:640px;margin:28px auto 0}
+.panel{--paper:#0B0B0C;--surface:#17171A;--ink:#F4F4F5;--muted:#B8B8C0;--line:#33333A;--accent:#FF6A3D;--on-accent:#0B0B0C;--good:#52D39A;--bad:#FF8A80;color:var(--ink);color-scheme:dark;
+  position:relative;overflow:hidden;margin-top:56px;border-radius:28px;padding:88px 24px 72px;background:#0B0B0C;
+  background-image:radial-gradient(60% 80% at 88% 110%,rgba(255,106,61,.38),transparent 62%),radial-gradient(45% 70% at 6% -10%,rgba(116,150,255,.22),transparent 62%)}
+.panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.panel>*{position:relative}
+.panel h2.pt{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.2vw,60px);line-height:1;letter-spacing:-.02em;max-width:760px;margin:0 auto}
+.cmd{max-width:750px;margin:36px auto 0;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);text-align:left}
 .cmd:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-.cmd input[type=text]{background:transparent;border:0;outline:0;font-size:18px;padding:0 12px;min-height:48px;min-width:0;width:100%}
-.cmd input::placeholder{color:#8B8B94}
-.cmd select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;min-height:48px;padding:0 12px;width:auto}
-.cmd .btn{min-height:48px;border-radius:12px;padding:0 22px}
+.cmd input[type=text]{background:transparent;border:0;outline:0;font-size:18px;padding:0 14px;min-height:52px;min-width:0;width:100%;color:#fff}
+.cmd input::placeholder{color:#9A9AA3}
+.cmd select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;min-height:52px;padding:0 16px;width:auto;color:#fff}
+.cmd select option{color:#111}
+.cmd .btn{min-height:52px;padding:0 26px}
 @media (max-width:620px){.cmd{grid-template-columns:1fr 1fr}.cmd input[type=text]{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,.12)}}
-.hero .adv{max-width:750px;margin:14px auto 0;text-align:left}
-.hero .adv summary{justify-content:center;font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
-.hero .adv .field{margin:10px auto 0;text-align:left}
-.hero .status{max-width:750px;margin:14px auto 0;min-height:1.5em}
-.swatches{max-width:860px;margin:56px auto 0;display:grid;gap:16px;justify-items:center}
+.panel .adv{max-width:750px;margin:14px auto 0;text-align:left}
+.panel .adv summary{justify-content:center;font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
+.panel .adv .field{margin:10px auto 0;text-align:left}
+.panel .txt{background:rgba(255,255,255,.07);color:#fff}
+.panel .status{max-width:750px;margin:14px auto 0;min-height:1.5em;color:var(--muted)}
+.panel .status.err{color:var(--bad)}
+.swatches{max-width:860px;margin:48px auto 0;display:grid;gap:16px;justify-items:center}
 .sw-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;width:100%}
 @media (max-width:640px){.sw-row{grid-template-columns:repeat(3,1fr)}}
-.sw{background:#fff;color:#111114;border-radius:16px;padding:16px;display:grid;gap:10px;text-align:left}
-.sw .aa{font-family:var(--display);font-size:44px;line-height:1}
+.sw{background:#fff;color:#111114;border-radius:18px;padding:16px;display:grid;gap:10px;text-align:left}
+.sw .aa{font-family:var(--display);font-size:44px;line-height:1;font-weight:500}
 .sw b{font-family:var(--mono);font-weight:500;font-size:14px}
 .sw .v{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.02em}
 /* ---- results ---- */
-.results{padding:0 0 24px}
+.results{padding:40px 0 0}
 .audit-out:empty{display:none}
-.audit-out{display:grid;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}
+.audit-out{display:grid;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px}
 /* ---- strip ---- */
-.strip{margin-top:48px}
-.strip-in{border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:28px 32px;display:grid;gap:20px}
+.strip{margin-top:72px}
+.strip-in{border-radius:28px;background:var(--surface);padding:32px;display:grid;gap:20px}
 .chips-sc{display:flex;flex-wrap:wrap;gap:10px}
-.chips-sc span{font-family:var(--mono);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+.chips-sc span{font-family:var(--mono);font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
 .chips-sc small{color:var(--muted);font-size:13px;margin-left:6px;font-family:var(--body)}
 /* ---- split sections ---- */
-.split{padding-top:112px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:80px;align-items:start}
+.split{padding-top:120px;display:grid;grid-template-columns:440px minmax(0,1fr);gap:80px;align-items:start}
 .split .side{position:sticky;top:96px;display:grid;gap:20px;align-content:start}
-.split h2,.limits h2,.cta h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.2;letter-spacing:-.01em}
+.split h2,.limits h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.334vw,48px);line-height:1.2;letter-spacing:-.01em}
 .split .side p{color:var(--muted);max-width:40ch}
 @media (max-width:980px){.split{grid-template-columns:1fr;gap:28px;padding-top:80px}.split .side{position:static}}
-.card{border-radius:20px;padding:28px}
-.card h2{font-size:30px}
+.card{border-radius:24px;padding:28px;background:var(--surface);border:1px solid var(--line)}
+.card h2{font-size:30px;letter-spacing:-.02em}
+.txt,select{background:#fff}
 /* ---- proof ---- */
 .proof{margin:0;padding-bottom:0}
 .proof-head{display:block;margin:0}
-.proof .frame-wrap{margin-top:36px;border-radius:24px}
+.proof .frame-wrap{margin-top:36px;border-radius:28px;background:var(--surface)}
 /* ---- limits ---- */
-.limits{padding-top:136px;text-align:center}
+.limits{padding-top:144px;text-align:center}
 .limits h2{max-width:850px;margin:20px auto 0}
 .limits .lead{max-width:640px;margin:20px auto 0;color:var(--muted);font-size:18px}
 .cap{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
 @media (max-width:900px){.cap{grid-template-columns:1fr}}
-.cap article{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:10px;align-content:start}
-.cap h3{font-size:24px;line-height:1.3;font-weight:500}
+.cap article{background:var(--surface);border-radius:28px;padding:32px;display:grid;gap:10px;align-content:start}
+.cap h3{font-family:var(--display);font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
 .cap p{color:var(--muted)}
-.cap .n{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.cap .n{font-family:var(--mono);font-size:13px;color:#BF3118}
 /* ---- cta + footer ---- */
-.cta{padding:112px 0 0}
-.cta-in{border:1px solid var(--line);border-radius:24px;padding:72px 24px;text-align:center;display:grid;gap:28px;justify-items:center;background:radial-gradient(60% 120% at 50% 100%,rgba(255,106,61,.16),transparent 70%),var(--surface)}
+.cta{padding-top:120px}
+.cta-in{--ink:#F4F4F5;--muted:#B8B8C0;color:var(--ink);border-radius:28px;padding:96px 24px;text-align:center;display:grid;gap:32px;justify-items:center;background:#0B0B0C;background-image:radial-gradient(60% 120% at 12% 120%,rgba(255,106,61,.34),transparent 62%),radial-gradient(50% 100% at 100% -20%,rgba(116,150,255,.2),transparent 62%)}
+.cta-in h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,4.167vw,60px);line-height:1;letter-spacing:-.02em;color:#fff}
 .cta-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-footer.credit{padding:40px 0 48px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.cta-in .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+footer.credit{padding:40px 0 48px;font-size:14px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 footer.credit a{color:var(--ink);text-underline-offset:3px}
-.audit-out .tag,.audit-out .sub{color:var(--muted)}
 </style>
 
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="#audit" aria-label="Scale and Contrast, home"><i>Aa</i><span>Scale &amp; Contrast</span></a>
+  <div class="wide nav-in">
+    <a class="logo" href="#audit" aria-label="Scale and Contrast, home"><i>Aa</i><span>scale &amp; contrast</span></a>
     <nav class="nav-links" aria-label="Sections"><a href="#audit">Audit</a><a href="#contrast">Contrast</a><a href="#scale">Type scale</a><a href="#proof">1440px proof</a></nav>
-    <div class="nav-cta"><a class="btn small ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="https://github.com/israelnnaoma/scale-contrast">GitHub</a><a class="btn small light" style="display:inline-grid;place-items:center;text-decoration:none" href="#audit">Run an audit</a></div>
+    <div class="nav-cta"><a class="plain-link" href="https://github.com/israelnnaoma/scale-contrast">GitHub</a><a class="btn small dark" href="#audit">Run an audit</a></div>
   </div>
 </header>
 
 <main>
 <section class="hero" id="audit" aria-labelledby="heroH">
-  <div class="wrap">
+  <div class="wide">
     <p class="kicker">Free · WCAG 2.2 · No sign-up</p>
-    <h1 id="heroH">Find the WCAG criteria <em>your page</em> fails.</h1>
+    <h1 id="heroH">See what your page fails.</h1>
     <p class="sub">Paste a web address. Get failing checks grouped by WCAG success criterion, then fix colors, set a type scale and see it all on a 1440px page.</p>
-    <form class="cmd" id="auditForm" novalidate>
-      <label class="sr-only" for="auditUrl">Web address</label>
-      <input id="auditUrl" type="text" inputmode="url" placeholder="https://yoursite.com" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <label class="sr-only" for="auditDevice">Device</label>
-      <select id="auditDevice"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select>
-      <button class="btn solid" id="auditGo" type="submit">Run audit</button>
-    </form>
-    <details class="adv">
-      <summary>Use your own Google API key</summary>
-      <div class="field"><label for="auditKey">PageSpeed Insights API key</label><input class="txt mono" id="auditKey" type="password" autocomplete="off" spellcheck="false"><p class="note">Optional. Without a key, Google's shared quota can run out. The key stays in this browser and is sent only to Google.</p></div>
-    </details>
-    <div id="auditStatus" class="status" role="status" aria-live="polite">Paste a public web address and press Run audit. It takes 10 to 30 seconds.</div>
-    <div class="swatches"><p class="label">Contrast ratio of text on white</p><div class="sw-row" id="swRow"></div></div>
+    <div class="panel">
+      <h2 class="pt">Paste a link. Get the criteria.</h2>
+      <form class="cmd" id="auditForm" novalidate>
+        <label class="sr-only" for="auditUrl">Web address</label>
+        <input id="auditUrl" type="text" inputmode="url" placeholder="https://yoursite.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label class="sr-only" for="auditDevice">Device</label>
+        <select id="auditDevice"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select>
+        <button class="btn solid" id="auditGo" type="submit">Run audit</button>
+      </form>
+      <details class="adv">
+        <summary>Use your own Google API key</summary>
+        <div class="field"><label for="auditKey">PageSpeed Insights API key</label><input class="txt mono" id="auditKey" type="password" autocomplete="off" spellcheck="false"><p class="note">Optional. Without a key, Google's shared quota can run out. The key stays in this browser and is sent only to Google.</p></div>
+      </details>
+      <div id="auditStatus" class="status" role="status" aria-live="polite">Paste a public web address and press Run audit. It takes 10 to 30 seconds.</div>
+      <div class="swatches"><p class="label">Contrast ratio of text on white</p><div class="sw-row" id="swRow"></div></div>
+    </div>
   </div>
 </section>
 
@@ -339,9 +355,9 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
     <div class="field">
       <label for="font">Typeface</label>
       <select id="font">
-        <option value="body">Instrument Sans</option>
-        <option value="serif">Newsreader</option>
-        <option value="mono">DM Mono</option>
+        <option value="body">Space Grotesk</option>
+        <option value="serif">Inter</option>
+        <option value="mono">JetBrains Mono</option>
       </select>
     </div>
     <div class="scale-list" id="scaleRows" role="list" aria-label="Type scale steps"></div>
@@ -391,10 +407,10 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
   </div>
 </section>
 
-<section class="wrap cta" aria-labelledby="ctaH">
+<section class="wide cta" aria-labelledby="ctaH">
   <div class="cta-in">
-    <h2 id="ctaH">Check a page now.</h2>
-    <div class="cta-btns"><a class="btn solid" style="display:inline-grid;place-items:center;text-decoration:none" href="#audit">Run an audit</a><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="https://github.com/israelnnaoma/scale-contrast">View the source</a></div>
+    <h2 id="ctaH">Ready to check a page?</h2>
+    <div class="cta-btns"><a class="btn light" style="display:inline-grid;place-items:center;text-decoration:none" href="#audit">Run an audit</a><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="https://github.com/israelnnaoma/scale-contrast">View the source</a></div>
   </div>
 </section>
 </main>
@@ -405,9 +421,9 @@ footer.credit a{color:var(--ink);text-underline-offset:3px}
   var $ = function(id){return document.getElementById(id)};
   var STEPS = [[-2,'xs'],[-1,'sm'],[0,'base'],[1,'lg'],[2,'xl'],[3,'2xl'],[4,'3xl'],[5,'4xl'],[6,'5xl']];
   var FONTS = {
-    body:{name:'Instrument Sans',stack:'"Instrument Sans", system-ui, sans-serif'},
-    serif:{name:'Newsreader',stack:'Newsreader, Georgia, serif'},
-    mono:{name:'DM Mono',stack:'"DM Mono", ui-monospace, monospace'}
+    body:{name:'Space Grotesk',stack:'"Space Grotesk", Inter, system-ui, sans-serif'},
+    serif:{name:'Inter',stack:'Inter, system-ui, sans-serif'},
+    mono:{name:'JetBrains Mono',stack:'"JetBrains Mono", ui-monospace, monospace'}
   };
   var state = {base:16, ratio:1.25, font:'body', fg:'#7C8AA5', bg:'#FFFFFF'};
 
